@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 1.5.8">
+<meta name="author" content="DNS-STATS">
+<title>DNS-STATS Visualizer Overview and Basic Install</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
+/* Uncomment @import statement below to use as custom stylesheet */
+/*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";*/
+article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
+audio,canvas,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+script{display:none!important}
+html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}
+a{background:transparent}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+abbr[title]{border-bottom:1px dotted}
+b,strong{font-weight:bold}
+dfn{font-style:italic}
+hr{-moz-box-sizing:content-box;box-sizing:content-box;height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type="button"],input[type="reset"],input[type="submit"]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type="checkbox"],input[type="radio"]{box-sizing:border-box;padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,*::before,*::after{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-weight:400;font-style:normal;line-height:1;position:relative;cursor:auto;tab-size:4;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0;direction:ltr}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:none}
+p{font-family:inherit;font-weight:400;font-size:1em;line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em;height:0}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{font-size:1em;line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0;font-size:1em}
+ul.square li ul,ul.circle li ul,ul.disc li ul{list-style:inherit}
+ul.square{list-style-type:square}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+abbr,acronym{text-transform:uppercase;font-size:90%;color:rgba(0,0,0,.8);border-bottom:1px dotted #ddd;cursor:help}
+abbr{text-transform:none}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote cite{display:block;font-size:.9375em;color:rgba(0,0,0,.6)}
+blockquote cite::before{content:"\2014 \0020"}
+blockquote cite a,blockquote cite a:visited{color:rgba(0,0,0,.6)}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:solid 1px #dedede}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt,table tr:nth-of-type(even){background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{display:table-cell;line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+*:not(pre)>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background-color:#f7f7f8;-webkit-border-radius:4px;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed;word-wrap:break-word}
+*:not(pre)>code.nobreak{word-wrap:normal}
+*:not(pre)>code.nowrap{white-space:nowrap}
+pre,pre>code{line-height:1.45;color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;text-rendering:optimizeSpeed}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background-color:#f7f7f7;border:1px solid #ccc;-webkit-border-radius:3px;border-radius:3px;-webkit-box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em white inset;box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em #fff inset;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin-left:auto;margin-right:auto;margin-top:0;margin-bottom:0;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:-ms-flexbox;display:-webkit-flex;display:flex;-ms-flex-flow:row wrap;-webkit-flex-flow:row wrap;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+#toc.toc2{margin-top:0!important;background-color:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:100%;background-color:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:rgba(255,255,255,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class="paragraph"]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+table.tableblock #preamble>.sectionbody>[class="paragraph"]:first-of-type p{font-size:inherit}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6)}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border-style:solid;border-width:1px;border-color:#e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;-webkit-border-radius:4px;border-radius:4px}
+.exampleblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child{margin-bottom:0}
+.sidebarblock{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+.sidebarblock>:first-child{margin-top:0}
+.sidebarblock>:last-child{margin-bottom:0}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock pre:not(.highlight),.listingblock pre[class="highlight"],.listingblock pre[class^="highlight "],.listingblock pre.CodeRay,.listingblock pre.prettyprint{background:#f7f7f8}
+.sidebarblock .literalblock pre,.sidebarblock .listingblock pre:not(.highlight),.sidebarblock .listingblock pre[class="highlight"],.sidebarblock .listingblock pre[class^="highlight "],.sidebarblock .listingblock pre.CodeRay,.sidebarblock .listingblock pre.prettyprint{background:#f2f1f1}
+.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{-webkit-border-radius:4px;border-radius:4px;word-wrap:break-word;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:1em}}
+.literalblock pre.nowrap,.literalblock pre.nowrap pre,.listingblock pre.nowrap,.listingblock pre.nowrap pre{white-space:pre;word-wrap:normal}
+.literalblock.output pre{color:#f7f7f8;background-color:rgba(0,0,0,.9)}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;-webkit-border-radius:4px;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:#999}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:#999}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+table.pyhltable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.pyhltable td{vertical-align:top;padding-top:0;padding-bottom:0;line-height:1.45}
+table.pyhltable td.code{padding-left:.75em;padding-right:0}
+pre.pygments .lineno,table.pyhltable td:not(.code){color:#999;padding-left:0;padding-right:.5em;border-right:1px solid #dddddf}
+pre.pygments .lineno{display:inline-block;margin-right:.25em}
+table.pyhltable .linenodiv{background:none!important;padding-right:0!important}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin:0 0 1.25em;padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;text-align:left;margin-right:0}
+table.tableblock{max-width:100%;border-collapse:separate}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>thead>tr>.tableblock,table.grid-all>tbody>tr>.tableblock{border-width:0 1px 1px 0}
+table.grid-all>tfoot>tr>.tableblock{border-width:1px 1px 0 0}
+table.grid-cols>*>tr>.tableblock{border-width:0 1px 0 0}
+table.grid-rows>thead>tr>.tableblock,table.grid-rows>tbody>tr>.tableblock{border-width:0 0 1px}
+table.grid-rows>tfoot>tr>.tableblock{border-width:1px 0 0}
+table.grid-all>*>tr>.tableblock:last-child,table.grid-cols>*>tr>.tableblock:last-child{border-right-width:0}
+table.grid-all>tbody>tr:last-child>.tableblock,table.grid-all>thead:last-child>tr>.tableblock,table.grid-rows>tbody>tr:last-child>.tableblock,table.grid-rows>thead:last-child>tr>.tableblock{border-bottom-width:0}
+table.frame-all{border-width:1px}
+table.frame-sides{border-width:0 1px}
+table.frame-topbot,table.frame-ends{border-width:1px 0}
+table.stripes-all tr,table.stripes-odd tr:nth-of-type(odd){background:#f8f8f7}
+table.stripes-none tr,table.stripes-odd tr:nth-of-type(even){background:none}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{display:table-cell;line-height:1.6;background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+td>div.verse{white-space:pre}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+ol>li p,ul>li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+ul.checklist{margin-left:.625em}
+ul.checklist li>p:first-child>.fa-square-o:first-child,ul.checklist li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist li>p:first-child>input[type="checkbox"]:first-child{margin-right:.25em}
+ul.inline{display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-flow:row wrap;-webkit-flex-flow:row wrap;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:solid 4px #fff;-webkit-box-shadow:0 0 0 1px #ddd;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+.gist .file-data>table{border:0;background:#fff;width:100%;margin-bottom:0}
+.gist .file-data>table td.line-data{width:99%}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background-color:#00fafa}
+.black{color:#000}
+.black-background{background-color:#000}
+.blue{color:#0000bf}
+.blue-background{background-color:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background-color:#fa00fa}
+.gray{color:#606060}
+.gray-background{background-color:#7d7d7d}
+.green{color:#006000}
+.green-background{background-color:#007d00}
+.lime{color:#00bf00}
+.lime-background{background-color:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background-color:#7d0000}
+.navy{color:#000060}
+.navy-background{background-color:#00007d}
+.olive{color:#606000}
+.olive-background{background-color:#7d7d00}
+.purple{color:#600060}
+.purple-background{background-color:#7d007d}
+.red{color:#bf0000}
+.red-background{background-color:#fa0000}
+.silver{color:#909090}
+.silver-background{background-color:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background-color:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background-color:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background-color:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background-color:rgba(0,0,0,.8);-webkit-border-radius:100px;border-radius:100px;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,span.alt{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background-color:#fffef7;border-color:#e0e0dc;-webkit-box-shadow:0 1px 4px #e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media print,amzn-kf8{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>DNS-STATS Visualizer Overview and Basic Install</h1>
+<div class="details">
+<span id="author" class="author">DNS-STATS</span><br>
+<span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
+<span id="revnumber">version 1.0.0</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_overview">1. Overview</a>
+<ul class="sectlevel2">
+<li><a href="#_about">1.1. About</a></li>
+<li><a href="#_system_outline">1.2. System outline</a>
+<ul class="sectlevel3">
+<li><a href="#_file_structure_on_the_datastore">1.2.1. File structure on the Datastore</a></li>
+<li><a href="#_queue_processing">1.2.2. Queue processing</a></li>
+</ul>
+</li>
+<li><a href="#_clickhouse_schema">1.3. ClickHouse schema</a></li>
+<li><a href="#_pre_requisites">1.4. Pre-requisites</a></li>
+<li><a href="#_optional_modules">1.5. Optional modules</a></li>
+</ul>
+</li>
+<li><a href="#_installing_dns_stats_visualizer">2. Installing DNS-STATS Visualizer</a>
+<ul class="sectlevel2">
+<li><a href="#_installing_the_datastore_host">2.1. Installing the Datastore host</a></li>
+<li><a href="#_installing_the_clickhouse_host">2.2. Installing the ClickHouse host</a></li>
+<li><a href="#_testing_the_import_process">2.3. Testing the import process</a>
+<ul class="sectlevel3">
+<li><a href="#_on_the_datastore_host">2.3.1. On the Datastore host</a></li>
+<li><a href="#_on_the_clickhouse_host">2.3.2. On the Clickhouse host</a></li>
+</ul>
+</li>
+<li><a href="#_setting_up_a_running_import_system">2.4. Setting up a running import system</a></li>
+<li><a href="#_installing_grafana_hosts">2.5. Installing Grafana hosts</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_overview">1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document provides an overview of the DNS-STATS Visualizer system and
+instructions for a basic, default install that users can perform to familiarize
+themselves with the system and do basic testing. A separate document, the Advanced User Guide
+provides more in-depth information on day to day operation of Visualizer,
+details on advanced configuration options and how to customise the installation.</p>
+</div>
+<div class="sect2">
+<h3 id="_about">1.1. About</h3>
+<div class="paragraph">
+<p>A DNS-STATS Visualizer is a system which can</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>consume DNS traffic data files recorded in Compacted-DNS (C-DNS) format from nameservers (such as those generated by
+<a href="https://github.com/dns-stats/compactor/wiki">DNS-STATS Compactor</a>.)</p>
+</li>
+<li>
+<p>populate a <a href="https://clickhouse.tech">ClickHouse database</a> with per query/response level data (and additionally aggregate data at a chosen time interval)</p>
+</li>
+<li>
+<p>produce DSC-like statistics graphs of the recorded traffic in Grafana.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>As a result, users can either perform ad-hoc queries directly against the
+database or customize Grafana to create graphs specific to their needs.
+By default, the Grafana graphs are based on data aggregated to 5 minute intervals
+so that the resulting graphs are performant for high traffic installations.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="adoc-source/dsv-overview.png" alt="DNS-STATS Visualizer system overview">
+</div>
+<div class="title">Figure 1. Visualizer system overview</div>
+</div>
+<div class="paragraph">
+<p>While the Visualizer project can be used to install a complete system with a basic set
+of graphs and charts, the intention is that the project serves to provide a framework
+which users can adapt to their own particular requirements. For example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Add (and remove) data aggregations and Grafana dashboards to tailor displays to
+the requirements of a particular organisation.</p>
+</li>
+<li>
+<p>Use the raw query/response data in the database for ad-hoc analysis, and omit
+Grafana and related data aggregations altogether.</p>
+</li>
+<li>
+<p>Depending on the volume of data being handled and user requirements, you may choose
+a different aggregation interval or to dispense with aggregations altogether and
+have Grafana deal directly with raw data.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The project was initially developed for for
+<a href="https://www.dns.icann.org/imrs/">ICANN</a> by <a href="https://www.sinodun.com">Sinodun IT</a>,
+and is now released via DNS-STATS as an open source project licenced
+under the <a href="https://mozilla.org/MPL/2.0">Mozilla Public License v2.0</a>.</p>
+</div>
+<div class="paragraph">
+<p>Visualizer is currently tested on Ubuntu 18.04 Bionic Beaver only.
+Install packages are available from Launchpad:
+<a href="https://launchpad.net/~dns-stats/+archive/ubuntu/visualizer">ppa:dns-stats/visualizer</a></p>
+</div>
+<div class="paragraph">
+<p>For more information about DNS-STATS and Visualizer see the
+<a href="http://dns-stats.org/">DNS-STATS website</a>.</p>
+</div>
+<div class="paragraph">
+<p>Also see the
+<a href="https://indico.dns-oarc.net/event/34/contributions/788/">presentation at OARC
+33</a> on the use of a customised version of this system by ICANN IMRS.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_system_outline">1.2. System outline</h3>
+<div class="paragraph">
+<p>Visualizer is designed as a multi-host system.
+Hosts in a Visualizer system fill one of the following basic roles:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Datastore server. The hosts to which nameservers send their C-DNS files are
+known as <em>datastores</em>. They are responsible for importing the C-DNS data
+into the main ClickHouse table (via an intermediate tab-separated values (TSV) file).
+C-DNS files are archived after import.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>C-DNS can also, optionally, be converted to PCAP files.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>ClickHouse server. A host or a cluster of hosts running a ClickHouse server.</p>
+</li>
+<li>
+<p>Grafana server. A host running a Grafana instance providing Visualizer displays
+(<em>dashboards</em>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Depending on the volume of traffic received, processing can also be split between
+multiple datastores and across a ClickHouse cluster. Our example install is for
+3 separate hosts, with pointers to additional configuration options.</p>
+</div>
+<div class="sect3">
+<h4 id="_file_structure_on_the_datastore">1.2.1. File structure on the Datastore</h4>
+<div class="paragraph">
+<p>Nameservers sending files in C-DNS format are known as <code>nodes</code> in Visualizer,
+and their files are grouped logically on disk in
+subdirectories under <code>&lt;default_path&gt;/&lt;Server&gt;/&lt;Node&gt;</code>. Under each node directory
+are these subdirectories:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>incoming</code>. C-DNS files received from the node and awaiting processing. Visualizer
+does not specify how files are received from nodes and placed in <code>incoming</code> or
+provide any mechanism to do this.</p>
+</li>
+<li>
+<p><code>cbor</code>. C-DNS files that have been processed.</p>
+</li>
+<li>
+<p><code>pcap</code>. PCAP files that can be optionally re-generated from C-DNS files.</p>
+</li>
+<li>
+<p><code>error-&lt;queue name&gt;</code>. Files stored for re-processing where processing has failed.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_queue_processing">1.2.2. Queue processing</h4>
+<div class="paragraph">
+<p>Each datastore runs an instance of the <a href="http://gearman.org/">GearMan</a> server.
+GearMan is a simple and lightweight queue manager.</p>
+</div>
+<div class="paragraph">
+<p>The following queues are maintained by Gearman:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>cdns-to-tsv</code>. Convert C-DNS file to TSV.</p>
+</li>
+<li>
+<p><code>cdns-to-pcap</code>. Convert C-DNS file to PCAP.</p>
+</li>
+<li>
+<p><code>import-tsv</code>. Import the TSV file data into the ClickHouse database and then delete the TSV file.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="adoc-source/dsv-queues.png" alt="DNS-STATS Visualizer queue overview">
+</div>
+<div class="title">Figure 2. Visualizer queue overview</div>
+</div>
+<div class="paragraph">
+<p>More details on file and queue handling in <a href="Advanced_User_Guide.html#_gearman_queues">Gearman Queues</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_clickhouse_schema">1.3. ClickHouse schema</h3>
+<div class="paragraph">
+<p>The ClickHouse schema is separated into two main sets of tables</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Raw tables</strong>  held in the <code>dsv</code> database. The largest raw table is <code>QueryResponse</code>
+which holds a record for each individual query/response logged.
+Some additional tables and underlying aggregation data is also stored here.</p>
+</li>
+<li>
+<p><strong>Aggregated data tables</strong> held in the <code>dsv_five_minute</code> database.
+Data here is aggregated on import at 5 minute intervals (by default).
+This data is used for the Grafana plots to ensure they are performant enough,
+although it is possible to create plots using the raw data.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pre_requisites">1.4. Pre-requisites</h3>
+<div class="paragraph">
+<p>Visualizer relies on the following components:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Visualizer pre-requisite components</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://github.com/dns-stats/compactor/wiki">DNS-STATS Inspector</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Convert C-DNS files into tab-separated value (TSV) files suitable for import into ClickHouse.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://clickhouse.tech">ClickHouse</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ClickHouse is a fast, open source, online analytical processing (OLAP) database.
+  It is column-oriented, scalable, and allows SQL querying of large volumes of data
+  in real time.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://grafana.com">Grafana</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Grafana is an open source analytics platform, allowing you to query, visualize,
+  alert on and understand metrics.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://www.postgresql.org">PostgreSQL</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Visualizer uses a small PostgreSQL installation in which to keep configuration
+  data that is subject to change over time, such as details of the nodes, classification
+  of top level domains, etc. Both the volume of data and the volume of reads and writes
+  is negligible.</p>
+</div>
+<div class="paragraph">
+<p>Typically a datastore runs the PostgreSQL server; installations with more than one
+  datastore may consider installing PostgreSQL on each datastore, configuring one as a
+  replication master and the rest as replication slaves.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="http://gearman.org">Gearman</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>GearMan is an open source framework for farming out work to other machines or processes.
+  It is used in Visualizer to manage queues of C-DNS files for conversion and for
+  queueing data for import to ClickHouse.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://dev.maxmind.com/geoip/geoip2/geolite2">MaxMind GeoLite2 geolocation data</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>When converting C-DNS for input to ClickHouse, Visualizer uses GeoLite2 data
+  to add a client location ID to each query/response record. Visualizer also provides
+  a table of location ID and latitude/longitude for use with geographic plots.
+  <strong>NOTE:</strong>
+  <em>You will need to obtain a free license for GeoLite,
+   as described at <a href="https://dev.maxmind.com/geoip/geoip2/geolite2/" class="bare">https://dev.maxmind.com/geoip/geoip2/geolite2/</a>, and then
+   enter the license key details during installation.</em></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://github.com/weaveworks/grafanalib">Grafanalib</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Grafana dashboards are designed interactively and saved as JSON files.
+  Grafanalib allows JSON to be produced using Python scripts. Common items
+  across dashboards can be generated in shared code, and the source Python
+  scripts versioned and managed.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://github.com/Sinodun/grafana-plotly-panel">Grafana Plotly plugin</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>A modified version of the standard Grafana Plotly plugin, this Grafana
+ plugin adds Plotly bar charts to the available plots and enables different
+ plot traces to be built from query data.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://github.com/Sinodun/clickhouse-driver">Python ClickHouse client</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>A modified version of the Python ClickHouse driver, changed to be pure Python
+ for ease of distribution.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Visualizer commands are implemented in Python, and require Python 3.6 or later.
+There are also some scripts requiring <code>bash</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_optional_modules">1.5. Optional modules</h3>
+<div class="paragraph">
+<p>Visualizer also includes some optional modules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Generate RSSAC reports, as outlined in
+<a href="https://www.icann.org/groups/rssac/documents">ICANN document</a>
+RSSAC002. This includes obtaining and reporting the <code>load-time</code> metric but not
+the <code>zone-size</code> metric.</p>
+</li>
+<li>
+<p>Mirror incoming files on a datastore to another host.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_installing_dns_stats_visualizer">2. Installing DNS-STATS Visualizer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section describes how to perform a fresh install of Visualizer onto three new servers
+using the
+<a href="https://launchpad.net/~dns-stats/+archive/ubuntu/visualizer">distributed Visualizer packages</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Servers</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Hostname</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Datastore</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-datastore</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Receive and convert C-DNS files, and import into ClickHouse.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ClickHouse</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-clickhouse</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ClickHouse database host.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Grafana</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-grafana</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Grafana site serving Visualizer dashboards.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The install instructions are intended to take you through to a complete working installation
+of Visualizer as briefly as possible. The sample configuration files assume the above hostnames
+are used. The main user manual includes notes on installing and configuring Visualizer
+to your requirements.</p>
+</div>
+<div class="paragraph">
+<p>It is assumed that each host has the base OS installed - but no existing ClickHouse
+or Grafana install. it is also assumed that the names and IP addresses of each host
+are known to the other hosts in the install; in other words, that you get a response
+from the other hosts when attempting a network connection.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">dsv-datastore $ ping dsv-clickhouse
+&lt;response from dsv-clickhouse&gt;</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Visualizer is currently tested on Ubuntu 18.04 Bionic Beaver
+only, so all instructions assume that is the target system.
+</td>
+</tr>
+</table>
+</div>
+<div class="sidebarblock">
+<div class="content">
+Visualizer requires that all servers are configured to use the UTC timezone
+(due to dependancies in some of the drivers used).
+</div>
+</div>
+<div class="sect2">
+<h3 id="_installing_the_datastore_host">2.1. Installing the Datastore host</h3>
+<div class="paragraph">
+<p>Before starting the datastore host install, you will need to obtain a free licence
+for MaxMind GeoLite2. You will need the account ID and the licence key.
+Details of how to obtain the licence are at <a href="https://dev.maxmind.com/geoip/geoip2/geolite2/" class="bare">https://dev.maxmind.com/geoip/geoip2/geolite2/</a>,</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Add the ClickHouse package
+repository as described in the ClickHouse installation manual at
+<a href="https://clickhouse.tech/docs/en/getting-started/install/" class="bare">https://clickhouse.tech/docs/en/getting-started/install/</a></p>
+</li>
+<li>
+<p>Install PostgreSQL. This can be selected as part of the Ubuntu install process,
+or:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo apt install postgresql</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Install DNS STATS inspector <code>dns-stats-inspector</code> and the DNS-STATS Visualizer <code>dns-stats-visualizer-import</code> packages.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo add-apt-repository ppa:dns-stats/compactor-bionic
+$ sudo add-apt-repository ppa:dns-stats/visualizer
+$ sudo apt install dns-stats-inspector dns-stats-visualizer-import</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create an OS user <code>dsv</code> to own the Visualizer files, and also create the PostgreSQL
+<code>dsv</code> database. A convenient script <code>dsv-datastore-setup</code> will do both.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-datastore-setup</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Edit the file <code>/etc/dns-stats-visualizer/dsv.cfg</code>.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Add the MaxMind license key in the <code>[geo]</code> clause.</p>
+</li>
+<li>
+<p>If you wish, sensitive settings such as passwords can be specified instead in
+<code>/etc/dns-stats-visualizer/private.cfg</code> and that file made readable only by
+user <code>dsv</code>.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>PostgreSQL must be configured to permit access for the <code>dsv</code> user from the install (Database)
+host and any ClickHouse host(s).</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Enable access for user <code>dsv</code> to the PostgreSQL database <code>dsv</code>.
+Edit  <code>/etc/postgresql/10/main/pg_hba.conf</code> and add, for example,
+the following (you will probably want to use more restrictive permitted
+network subnets).</p>
+<div class="listingblock">
+<div class="content">
+<pre># Allow password access by user dsv to database dsv from
+# local Unix sockets and the Visualizer cluster.
+local   dsv         dsv                            md5
+host    dsv         dsv          ::0/0             md5
+host    dsv         dsv          0.0.0.0/0         md5</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The above will need to appear in the file <strong>before</strong> this line:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>local   all             all                        peer</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Allow PostgreSQL to listen for connections from other hosts (if using separate
+hosts for PostgreSQL and ClickHouse). Append the following
+to <code>/etc/postgresql/10/main/postgresql.conf</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre>listen_addresses = '*'</pre>
+</div>
+</div>
+</li>
+<li>
+<p>After editing, ensure PostgreSQL restarts with the new configuration.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo systemctl restart postgresql</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Load the initial PostgreSQL tables.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-postgres-update -v
+Applied 1.</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Incoming and processed C-DNS files are stored in a directory structure with a root
+at a location given in the configuration item <code>datastore.path</code>. This directory
+structure must be owned by user <code>dsv</code>. If using the default
+directory, <code>/var/lib/dns-stats-visualizer/cdns/</code>, that directory must have
+its owner changed to user <code>dsv</code>.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo chown -R dsv:dsv /var/lib/dns-stats-visualizer/cdns/</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Complete the configuration for MaxMind GeoLite.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Edit the file <code>/etc/GeoIP.conf</code> installed by the <code>geoipupdate</code> package.</p>
+<div class="olist lowerroman">
+<ol class="lowerroman" type="i">
+<li>
+<p>Enter your account ID and license key details. (The text in this
+configuration file may be out of date and indicate that these fields can be left
+as 0s - this is no longer the case.)</p>
+</li>
+<li>
+<p>Also replace the last line starting with <code>EditionIDs</code> with the following line</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">EditionIDs GeoLite2-City GeoLite2-Country GeoLite2-ASN</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Entries <code>UserId</code> and <code>ProductId</code> are obsolete and should be commented out
+or removed.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>After that, install the databases by running:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo geoipupdate</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You may wish to schedule a regular update via <code>cron</code> as described
+in <a href="Advanced_User_Guide.html#_automatically_scheduled_jobs">Automatically Scheduled Jobs</a>.</p>
+</div>
+</li>
+<li>
+<p>Geographic Grafana plots need to convert client location IDs to latitude/longitude.
+Visualizer uses a PostgreSQL table for this. This table is updated using:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-geo-update</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This command can take a short while to run. Again, you may wish to
+schedule a regular update via <code>cron</code> as described
+in <a href="Advanced_User_Guide.html#_automatically_scheduled_jobs">Automatically Scheduled Jobs</a>.</p>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Some Visualizer Grafana displays use information on current Top Level Domains (TLDs).
+This is also held in PostgreSQL tables, The data is downloaded from IANA and the
+tables updated by <code>dsv-tld-update</code>.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-tld-update</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This command can take a short while to run. Again, you may wish to
+schedule a regular update via <code>cron</code> as described
+in <a href="Advanced_User_Guide.html#_automatically_scheduled_jobs">Automatically Scheduled Jobs</a>.</p>
+</div>
+</li>
+<li>
+<p>Set up default <code>supervisord</code> controlled instances of the <code>dsv-worker</code> process to
+process incoming files. The sample configuration runs 5 instances of <code>dsv-worker</code>.
+Adjust the number of instances to suit your anticipated workload and system resources.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo apt install supervisor
+$ sudo cp /etc/supervisor/conf.d/dsv.conf.sample /etc/supervisor/conf.d/dsv.conf
+$ sudo supervisorctl reload</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Once a ClickHouse host is also installed, the import of C-DNS files can be tested.
+See <a href="#_testing_the_import_process">Section 2.3, &#8220;Testing the import process&#8221;</a>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_installing_the_clickhouse_host">2.2. Installing the ClickHouse host</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Add the ClickHouse package
+repository as described in the ClickHouse installation manual at
+<a href="https://clickhouse.tech/docs/en/getting-started/install/" class="bare">https://clickhouse.tech/docs/en/getting-started/install/</a>.</p>
+</li>
+<li>
+<p>Install the DNS-STATS Visualizer <code>dns-stats-visualizer-clickhouse-server</code> package.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo add-apt-repository ppa:dns-stats/visualizer
+$ sudo apt install dns-stats-visualizer-clickhouse-server</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>The package installs a total of 5 sample ClickHouse configurations in <code>*.xml.dsv</code> files in
+<code>/etc/clickhouse-server/config.d</code> and <code>/etc/clickhouse-server/users.d</code>. For a default install, only one file needs updating:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p><code>/etc/clickhouse-server/users.d/users.xml.dsv</code>. Update the settings for the default and <code>dsv</code> users if required.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Then rename all five files to <code>*.xml</code> so they will override the default ClickHouse configuration, for example</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo apt install rename
+$ sudo su root
+$ rename 's/.xml.dsv/.xml/' /etc/clickhouse-server/config.d/*.xml.dsv
+$ rename 's/.xml.dsv/.xml/' /etc/clickhouse-server/users.d/*.xml.dsv</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Edit the settings in <code>/etc/dns-stats-visualizer/dsv.cfg</code> to match those used in the same file on your Datastore host.</p>
+</li>
+<li>
+<p>ClickHouse uses ODBC to communicate with PostgreSQL on the datastore.
+Copy <code>/etc/odbc.ini.dsv</code> to <code>/etc/odbc.ini</code>.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo cp /etc/odbc.ini.dsv /etc/odbc.ini</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Test the setup:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ isql dsv
++---------------------------------------+
+| Connected!                            |
+|                                       |
+| sql-statement                         |
+| help [tablename]                      |
+| quit                                  |
+|                                       |
++---------------------------------------+
+SQL&gt;</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Then restart ClickHouse with the new configuration.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo systemctl restart clickhouse-server</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Load the initial ClickHouse tables.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-clickhouse-update -v
+Applied 1.
+Applied 2.
+Applied 10.
+Applied 11.</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_testing_the_import_process">2.3. Testing the import process</h3>
+<div class="sect3">
+<h4 id="_on_the_datastore_host">2.3.1. On the Datastore host</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>To test the import process, add a real or test node to the database. Make a copy of the file
+<code>/etc/dns-stats-visualizer/nodes.csv.sample</code> called <code>nodes.csv</code></p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo cp /etc/dns-stats-visualizer/nodes.csv.sample /etc/dns-stats-visualizer/nodes.csv</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>and edit it to add a server e.g. uncomment the last line</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">TestServer,TestNode,TestRegion,TestCountry,TestCity,TestInstance</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Import nodes into the database</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-nodes-update -c /etc/dns-stats-visualizer/dsv.cfg /etc/dns-stats-visualizer/nodes.csv</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>A test C-DNS file is installed by the package in <code>/usr/share/dns-stats-visualizer/sampledata/testnode.cdns.xz</code>. Copy this as user <code>dsv</code> into a node incoming directory.
+For example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo -u dsv mkdir -p /var/lib/dns-stats-visualizer/cdns/TestServer/TestNode/incoming
+$ sudo -u dsv cp /usr/share/dns-stats-visualizer/sampledata/testnode.cdns.xz /var/lib/dns-stats-visualizer/cdns/TestServer/TestNode/incoming</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can check the queue status and should see one file in <code>CDNS incom</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-queue-details -p</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Run the <code>dsv-import</code> command directly to process the waiting file.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo -u dsv dsv-import -s incoming -v</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>which will report adding the file to the cdns-to-tsv processing queue.</p>
+</div>
+</li>
+<li>
+<p>Re-check the queue status and after a few seconds the files should be gone and no errors reported (you may transiently see a file in the <code>TSV pend</code> queue)</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-queue-details -p</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can also see the status of the processing queues using</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-status</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can also check the logs to see the result of the import process:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo tail /var/log/syslog</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_on_the_clickhouse_host">2.3.2. On the Clickhouse host</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Run a query against the database (note that the default ClickHouse prompt is <code>dsv-clickhouse :)</code>)</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ clickhouse-client -d dsv
+
+dsv-clickhouse :) show tables;
+SHOW TABLES
+
+Query id: 8176d410-0fb9-4a4e-b0da-4aaae10e2f47
+
+┌─name───────────────────────────────────┐
+│ AAATopUndelegatedTldPerFiveMins        │
+│ AAATopUndelegatedTldPerFiveMinsShard   │
+│ AAATopUndelegatedTldPerFiveMinsShardMV │
+│ ImportQueueSizes                       │
+│ ImportQueueSizesShard                  │
+│ PacketCounts                           │
+│ PacketCountsShard                      │
+│ QueryResponse                          │
+│ QueryResponseShard                     │
+│ ZoneLatency                            │
+│ ZoneLatencyShard                       │
+│ ddl_history                            │
+│ geolocation                            │
+│ iana_text                              │
+│ node_text                              │
+│ server_address                         │
+│ tld_text                               │
+└────────────────────────────────────────┘
+
+17 rows in set. Elapsed: 0.002 sec.
+
+dsv-clickhouse :) SELECT count() FROM QueryResponse;
+
+SELECT count()
+FROM QueryResponse
+
+Query id: 4790c017-8c1e-40e8-864f-c35c88bd7c55
+
+┌─count()─┐
+│     999 │
+└─────────┘
+
+1 rows in set. Elapsed: 0.004 sec.</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_setting_up_a_running_import_system">2.4. Setting up a running import system</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>After manual testing that the process is working correctly, you should:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>add your specific nodes to the database. See the configuring section
+of the user guide.</p>
+</li>
+<li>
+<p>upload your data files from your nodes into the datastore directory structure.</p>
+</li>
+<li>
+<p>run the <code>dsv-import</code> process periodically from <code>cron</code>. See the configuring section
+of the user guide.</p>
+</li>
+<li>
+<p>and similarly, periodically log details on the status of the work queues to ClickHouse
+for monitoring with <code>dsv-queue-details</code>.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>More details on the general operation and administration of the system can be found
+in the first two sections of the <a href="Advanced_User_Guide.html">Advanced User Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_installing_grafana_hosts">2.5. Installing Grafana hosts</h3>
+<div class="paragraph">
+<p>The standard means of displaying the data collected by Visualizer is to use Grafana
+with a set of dashboards showing Visualizer plots and other information. Visualizer
+includes a basic set of Grafana dashboards.</p>
+</div>
+<div class="paragraph">
+<p>The Visualizer framework chooses to use the file-based provisioning system for
+Grafana (as opposed to the GUI or the HTTP API which are much less easily
+automated for our use case). However, this does require some manual set up to
+be done, specifically for user access.</p>
+</div>
+<div class="paragraph">
+<p>Testing has only been done on recent versions of Grafana installed using the process below.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Use the Grafana Debian/Ubuntu package repository as described at
+<a href="https://grafana.com/docs/grafana/latest/installation/debian/" class="bare">https://grafana.com/docs/grafana/latest/installation/debian/</a>.</p>
+</li>
+<li>
+<p>Start Grafana and configure it to start at boot following the instructions on
+<a href="https://grafana.com/docs/grafana/latest/installation/debian/" class="bare">https://grafana.com/docs/grafana/latest/installation/debian/</a>.</p>
+</li>
+<li>
+<p>Install the <code>dns-stats-visualizer-grafana-main</code> package. This will install all the
+dashboards, data sources and the required plugins.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo add-apt-repository ppa:dns-stats/visualizer
+$ sudo apt install dns-stats-visualizer-grafana-main</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the correct plugins have been installed. The versions are unimportant.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo grafana-cli plugins ls
+installed plugins:
+grafana-image-renderer @ 2.0.0
+grafana-worldmap-panel @ 0.3.2
+natel-plotly-panel @ 0.0.7-dev
+vertamedia-clickhouse-datasource @ 2.2.0</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>The package installs a sample Grafana datasource provisioning file at
+<code>/etc/grafana/provisioning/datasources/dsv-main.yml.sample</code>. Copy
+this to <code>dsv-main.yml</code> in the same directory:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo cp /etc/grafana/provisioning/datasources/dsv-main.yml.sample /etc/grafana/provisioning/datasources/dsv-main.yml</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You do not need to edit this file for a default install but you may want to review the security settings.</p>
+</div>
+</li>
+<li>
+<p>After editing, restart Grafana with the new configuration.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo systemctl restart grafana-server</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Log into Grafana via the web interface as administrator by pointing a web browser at <a href="http://dsv-grafana:3000" class="bare">http://dsv-grafana:3000</a>
+and logging in as user <code>admin</code> password <code>admin</code>.
+You may want to change the admin password and otherwise configure authentication
+at this time.</p>
+</li>
+<li>
+<p>Click on  the <code>Dashboards\Manage</code> option in the left hand sidebar, then click on
+the <code>General</code>&#8594; <code>DNS-STATS Visualizer main menu</code> item in the list of dashboards.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Mark this dashboard as a favourite by clicking on the star icon to the right of the dashboard title. The icon should turn orange.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Click on the <code>Configuration\Preferences</code> icon menu in the left hand sidebar. Under the <code>Home Dashboard</code> heading select <code>DNS-STATS Visualizer main menu</code> from the drop down.</p>
+<div class="paragraph">
+<p>Save the preferences.</p>
+</div>
+</li>
+<li>
+<p>Check you can see the test data that was imported by choosing the <code>Query Statistics</code> graph from the main dashboard
+and using the time picker in the top right to set the window to start at 2016-06-29:15:45 and end at 2016-06-29:16:00. You will see a single data point at 15:50.</p>
+</li>
+<li>
+<p>If you want users to be able to view Grafana dashboards without logging in to Grafana,
+you will need to allow anonymous access to Grafana . You will also need to allow
+anonymous access if you want to produce RSSAC reports.</p>
+<div class="paragraph">
+<p>To allow anonymous access, edit <code>/etc/grafana/grafana.ini</code> and in
+section <code>[auth.anonymous]</code>, set <code>enabled = true</code>. Then restart Grafana:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo systemctl restart grafana-server</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2021-03-03 10:18:51 UTC
+</div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/highlight.min.js"></script>
+<script>hljs.initHighlighting()</script>
+</body>
+</html>

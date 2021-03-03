@@ -1,0 +1,3576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 1.5.8">
+<meta name="author" content="DNS-STATS">
+<title>DNS-STATS Visualizer Advanced User Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
+/* Uncomment @import statement below to use as custom stylesheet */
+/*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";*/
+article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
+audio,canvas,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+script{display:none!important}
+html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}
+a{background:transparent}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+abbr[title]{border-bottom:1px dotted}
+b,strong{font-weight:bold}
+dfn{font-style:italic}
+hr{-moz-box-sizing:content-box;box-sizing:content-box;height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type="button"],input[type="reset"],input[type="submit"]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type="checkbox"],input[type="radio"]{box-sizing:border-box;padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,*::before,*::after{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-weight:400;font-style:normal;line-height:1;position:relative;cursor:auto;tab-size:4;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0;direction:ltr}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:none}
+p{font-family:inherit;font-weight:400;font-size:1em;line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em;height:0}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{font-size:1em;line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0;font-size:1em}
+ul.square li ul,ul.circle li ul,ul.disc li ul{list-style:inherit}
+ul.square{list-style-type:square}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+abbr,acronym{text-transform:uppercase;font-size:90%;color:rgba(0,0,0,.8);border-bottom:1px dotted #ddd;cursor:help}
+abbr{text-transform:none}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote cite{display:block;font-size:.9375em;color:rgba(0,0,0,.6)}
+blockquote cite::before{content:"\2014 \0020"}
+blockquote cite a,blockquote cite a:visited{color:rgba(0,0,0,.6)}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:solid 1px #dedede}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt,table tr:nth-of-type(even){background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{display:table-cell;line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+*:not(pre)>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background-color:#f7f7f8;-webkit-border-radius:4px;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed;word-wrap:break-word}
+*:not(pre)>code.nobreak{word-wrap:normal}
+*:not(pre)>code.nowrap{white-space:nowrap}
+pre,pre>code{line-height:1.45;color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;text-rendering:optimizeSpeed}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background-color:#f7f7f7;border:1px solid #ccc;-webkit-border-radius:3px;border-radius:3px;-webkit-box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em white inset;box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em #fff inset;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin-left:auto;margin-right:auto;margin-top:0;margin-bottom:0;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:-ms-flexbox;display:-webkit-flex;display:flex;-ms-flex-flow:row wrap;-webkit-flex-flow:row wrap;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+#toc.toc2{margin-top:0!important;background-color:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:100%;background-color:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:rgba(255,255,255,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class="paragraph"]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+table.tableblock #preamble>.sectionbody>[class="paragraph"]:first-of-type p{font-size:inherit}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6)}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border-style:solid;border-width:1px;border-color:#e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;-webkit-border-radius:4px;border-radius:4px}
+.exampleblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child{margin-bottom:0}
+.sidebarblock{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
+.sidebarblock>:first-child{margin-top:0}
+.sidebarblock>:last-child{margin-bottom:0}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock pre:not(.highlight),.listingblock pre[class="highlight"],.listingblock pre[class^="highlight "],.listingblock pre.CodeRay,.listingblock pre.prettyprint{background:#f7f7f8}
+.sidebarblock .literalblock pre,.sidebarblock .listingblock pre:not(.highlight),.sidebarblock .listingblock pre[class="highlight"],.sidebarblock .listingblock pre[class^="highlight "],.sidebarblock .listingblock pre.CodeRay,.sidebarblock .listingblock pre.prettyprint{background:#f2f1f1}
+.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{-webkit-border-radius:4px;border-radius:4px;word-wrap:break-word;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.literalblock pre[class],.listingblock pre,.listingblock pre[class]{font-size:1em}}
+.literalblock pre.nowrap,.literalblock pre.nowrap pre,.listingblock pre.nowrap,.listingblock pre.nowrap pre{white-space:pre;word-wrap:normal}
+.literalblock.output pre{color:#f7f7f8;background-color:rgba(0,0,0,.9)}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;-webkit-border-radius:4px;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:#999}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:#999}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+table.pyhltable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.pyhltable td{vertical-align:top;padding-top:0;padding-bottom:0;line-height:1.45}
+table.pyhltable td.code{padding-left:.75em;padding-right:0}
+pre.pygments .lineno,table.pyhltable td:not(.code){color:#999;padding-left:0;padding-right:.5em;border-right:1px solid #dddddf}
+pre.pygments .lineno{display:inline-block;margin-right:.25em}
+table.pyhltable .linenodiv{background:none!important;padding-right:0!important}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin:0 0 1.25em;padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;text-align:left;margin-right:0}
+table.tableblock{max-width:100%;border-collapse:separate}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>thead>tr>.tableblock,table.grid-all>tbody>tr>.tableblock{border-width:0 1px 1px 0}
+table.grid-all>tfoot>tr>.tableblock{border-width:1px 1px 0 0}
+table.grid-cols>*>tr>.tableblock{border-width:0 1px 0 0}
+table.grid-rows>thead>tr>.tableblock,table.grid-rows>tbody>tr>.tableblock{border-width:0 0 1px}
+table.grid-rows>tfoot>tr>.tableblock{border-width:1px 0 0}
+table.grid-all>*>tr>.tableblock:last-child,table.grid-cols>*>tr>.tableblock:last-child{border-right-width:0}
+table.grid-all>tbody>tr:last-child>.tableblock,table.grid-all>thead:last-child>tr>.tableblock,table.grid-rows>tbody>tr:last-child>.tableblock,table.grid-rows>thead:last-child>tr>.tableblock{border-bottom-width:0}
+table.frame-all{border-width:1px}
+table.frame-sides{border-width:0 1px}
+table.frame-topbot,table.frame-ends{border-width:1px 0}
+table.stripes-all tr,table.stripes-odd tr:nth-of-type(odd){background:#f8f8f7}
+table.stripes-none tr,table.stripes-odd tr:nth-of-type(even){background:none}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{display:table-cell;line-height:1.6;background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+td>div.verse{white-space:pre}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+ol>li p,ul>li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+ul.checklist{margin-left:.625em}
+ul.checklist li>p:first-child>.fa-square-o:first-child,ul.checklist li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist li>p:first-child>input[type="checkbox"]:first-child{margin-right:.25em}
+ul.inline{display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-flow:row wrap;-webkit-flex-flow:row wrap;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:solid 4px #fff;-webkit-box-shadow:0 0 0 1px #ddd;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+.gist .file-data>table{border:0;background:#fff;width:100%;margin-bottom:0}
+.gist .file-data>table td.line-data{width:99%}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background-color:#00fafa}
+.black{color:#000}
+.black-background{background-color:#000}
+.blue{color:#0000bf}
+.blue-background{background-color:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background-color:#fa00fa}
+.gray{color:#606060}
+.gray-background{background-color:#7d7d7d}
+.green{color:#006000}
+.green-background{background-color:#007d00}
+.lime{color:#00bf00}
+.lime-background{background-color:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background-color:#7d0000}
+.navy{color:#000060}
+.navy-background{background-color:#00007d}
+.olive{color:#606000}
+.olive-background{background-color:#7d7d00}
+.purple{color:#600060}
+.purple-background{background-color:#7d007d}
+.red{color:#bf0000}
+.red-background{background-color:#fa0000}
+.silver{color:#909090}
+.silver-background{background-color:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background-color:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background-color:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background-color:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background-color:rgba(0,0,0,.8);-webkit-border-radius:100px;border-radius:100px;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,span.alt{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background-color:#fffef7;border-color:#e0e0dc;-webkit-box-shadow:0 1px 4px #e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media print,amzn-kf8{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>DNS-STATS Visualizer Advanced User Guide</h1>
+<div class="details">
+<span id="author" class="author">DNS-STATS</span><br>
+<span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
+<span id="revnumber">version 1.0.0</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_background">1. Background</a></li>
+<li><a href="#_packages">2. Packages</a></li>
+<li><a href="#_operation">3. Operation</a>
+<ul class="sectlevel2">
+<li><a href="#_dsv_tools">3.1. dsv Tools</a>
+<ul class="sectlevel3">
+<li><a href="#_command_list">3.1.1. Command list</a></li>
+</ul>
+</li>
+<li><a href="#_specifying_node_details">3.2. Specifying node details</a>
+<ul class="sectlevel3">
+<li><a href="#_alternate_names">3.2.1. Alternate names</a></li>
+<li><a href="#_processing_order">3.2.2. Processing order</a></li>
+<li><a href="#_example_nodes_csv">3.2.3. Example <code>nodes.csv</code></a></li>
+</ul>
+</li>
+<li><a href="#_specifying_server_addresses_for_the_server_ip_graph">3.3. Specifying server addresses for the Server IP graph</a></li>
+<li><a href="#_automatically_scheduled_jobs">3.4. Automatically scheduled jobs</a>
+<ul class="sectlevel3">
+<li><a href="#_periodic_import_of_new_c_dns_files">3.4.1. Periodic import of new C-DNS files</a></li>
+<li><a href="#_recording_visualizer_queue_details">3.4.2. Recording Visualizer queue details</a></li>
+<li><a href="#_updating_top_level_domain_tld_information">3.4.3. Updating Top Level Domain (TLD) information</a></li>
+<li><a href="#_updating_geolocation_information">3.4.4. Updating GeoLocation information</a></li>
+</ul>
+</li>
+<li><a href="#_generating_pcaps_and_import_of_archived_data">3.5. Generating PCAPs and import of archived data</a></li>
+<li><a href="#_pruning">3.6. Pruning</a>
+<ul class="sectlevel3">
+<li><a href="#_datastore_c_dns_files">3.6.1. Datastore C-DNS files</a></li>
+<li><a href="#_clickhouse_tables">3.6.2. ClickHouse tables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_administration">4. Administration</a>
+<ul class="sectlevel2">
+<li><a href="#_security_notes">4.1. Security notes</a>
+<ul class="sectlevel3">
+<li><a href="#_grafana_data_access">4.1.1. Grafana data access</a></li>
+</ul>
+</li>
+<li><a href="#_gearman_queues">4.2. Gearman queues</a>
+<ul class="sectlevel3">
+<li><a href="#_overview">4.2.1. Overview</a></li>
+<li><a href="#_queue_processing">4.2.2. Queue processing</a></li>
+<li><a href="#_job_processing">4.2.3. Job processing</a></li>
+<li><a href="#_queue_persistency">4.2.4. Queue persistency</a></li>
+<li><a href="#_balancing_work_between_worker_processes">4.2.5. Balancing work between worker processes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_advanced_configuration">5. Advanced Configuration</a>
+<ul class="sectlevel2">
+<li><a href="#_visualizer_configuration">5.1. Visualizer configuration</a>
+<ul class="sectlevel3">
+<li><a href="#_configuration_file">5.1.1. Configuration file</a></li>
+</ul>
+</li>
+<li><a href="#_clickhouse_configuration">5.2. ClickHouse configuration</a></li>
+<li><a href="#_grafana_configuration">5.3. Grafana configuration</a></li>
+<li><a href="#_optional_modules">5.4. Optional modules</a>
+<ul class="sectlevel3">
+<li><a href="#_rssac_reports">5.4.1. RSSAC reports</a></li>
+<li><a href="#_input_mirroring">5.4.2. Input mirroring</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_customising_an_installation">6. Customising an installation</a>
+<ul class="sectlevel2">
+<li><a href="#_visualizer_configuration_file">6.1. Visualizer configuration file</a></li>
+<li><a href="#_datastore_host_installation">6.2. Datastore host installation</a>
+<ul class="sectlevel3">
+<li><a href="#_pre_requisites">6.2.1. Pre-requisites</a></li>
+<li><a href="#_configurable_items">6.2.2. Configurable items</a></li>
+</ul>
+</li>
+<li><a href="#_clickhouse_host_installation">6.3. ClickHouse host installation</a>
+<ul class="sectlevel3">
+<li><a href="#_pre_requisites_2">6.3.1. Pre-requisites</a></li>
+<li><a href="#_configurable_items_2">6.3.2. Configurable items</a></li>
+</ul>
+</li>
+<li><a href="#_grafana_host_installation">6.4. Grafana host installation</a>
+<ul class="sectlevel3">
+<li><a href="#_pre_requisites_3">6.4.1. Pre-requisites</a></li>
+<li><a href="#_configurable_items_3">6.4.2. Configurable items</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_developing">7. Developing</a>
+<ul class="sectlevel2">
+<li><a href="#_source_code">7.1. Source code</a>
+<ul class="sectlevel3">
+<li><a href="#_pre_requisites_4">7.1.1. Pre-requisites</a></li>
+<li><a href="#_installing">7.1.2. Installing</a></li>
+<li><a href="#_organisation">7.1.3. Organisation</a></li>
+<li><a href="#_building">7.1.4. Building</a></li>
+</ul>
+</li>
+<li><a href="#_adding_new_aggregations">7.2. Adding new aggregations</a>
+<ul class="sectlevel3">
+<li><a href="#_creating_a_new_aggregated_table">7.2.1. Creating a new aggregated table</a></li>
+<li><a href="#_raw_data_tables">7.2.2. Raw data tables</a></li>
+</ul>
+</li>
+<li><a href="#_adding_new_dashboards">7.3. Adding new dashboards</a>
+<ul class="sectlevel3">
+<li><a href="#_basic_information">7.3.1. Basic information</a></li>
+<li><a href="#_the_clickhouse_plugin">7.3.2. The ClickHouse plugin</a></li>
+<li><a href="#_grafanalib">7.3.3. Grafanalib</a></li>
+<li><a href="#_visualizer_components">7.3.4. Visualizer components</a></li>
+<li><a href="#_other_useful_tables">7.3.5. Other useful tables</a></li>
+<li><a href="#_developing_new_plots">7.3.6. Developing new plots</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_appendices">8. Appendices</a>
+<ul class="sectlevel2">
+<li><a href="#_appendix_a_importing_archived_data">8.1. Appendix A: Importing archived data</a>
+<ul class="sectlevel3">
+<li><a href="#_priorities">8.1.1. Priorities</a></li>
+<li><a href="#_processing">8.1.2. Processing</a></li>
+</ul>
+</li>
+<li><a href="#_appendix_b_generating_pcap_files">8.2. Appendix B: Generating PCAP files</a>
+<ul class="sectlevel3">
+<li><a href="#_during_import">8.2.1. During import</a></li>
+<li><a href="#_after_import">8.2.2. After import</a></li>
+<li><a href="#_priorities_2">8.2.3. Priorities</a></li>
+<li><a href="#_pseudo_anonymisation">8.2.4. Pseudo-anonymisation</a></li>
+</ul>
+</li>
+<li><a href="#_appendix_c_automated_monitoring_recipes">8.3. Appendix C: Automated monitoring recipes</a>
+<ul class="sectlevel3">
+<li><a href="#_number_of_dsv_worker_processing_jobs">8.3.1. Number of <code>dsv-worker</code> processing jobs</a></li>
+<li><a href="#_length_of_a_visualizer_import_queue">8.3.2. Length of a Visualizer import queue</a></li>
+<li><a href="#_data_import_levels_total_qs">8.3.3. Data import levels (total q/s)</a></li>
+<li><a href="#_data_conversion_errors">8.3.4. Data conversion errors</a></li>
+</ul>
+</li>
+<li><a href="#_appendix_d_queue_processing_jobs">8.4. Appendix D : Queue processing jobs</a>
+<ul class="sectlevel3">
+<li><a href="#_dsv_cdns_to_tsv">8.4.1. <code>dsv-cdns-to-tsv</code></a></li>
+<li><a href="#_dsv_import_tsv">8.4.2. <code>dsv-import-tsv</code></a></li>
+<li><a href="#_dsv_cdns_to_pcap">8.4.3. <code>dsv-cdns-to-pcap</code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_background">1. Background</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The DNS-STATS Visualizer Overview and Basic Installation document provides a high
+level view of Visualizer and instructions on how to use the packages to perform
+a standard, default installation on 3 hosts.</p>
+</div>
+<div class="paragraph">
+<p>This document provides more detailed information on day to day operation of Visualizer,
+details on advanced configuration options and how to customise the installation.</p>
+</div>
+<div class="paragraph">
+<p>It also covers how to develop new code on top of the default Visualizer framework.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_packages">2. Packages</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A number of packages are available for Visualizer. The core packages are required for a default install as described in
+<a href="Overview_and_Basic_install.html#_installing_dns_stats_visualizer">Installing DNS-STATS Visualizer</a></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Visualiser core packages</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-base</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Base package required for all installs.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-import</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the Datastore host to provide the import framework and PostgreSQL database.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-clickhouse-server</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the ClickHouse host to configure the ClickHouse database and schema.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-grafana-main</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the Grafana host to provide the default 'main' Visualizer dashboard.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The optional packages provide additional functionality as described in <a href="#_optional_modules">Section 5.4, &#8220;Optional modules&#8221;</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Visualiser optional packages</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-doc</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install the documentation.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-rssac-notify</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the Datastore host to gather data for the RSSAC <code>zone load</code> metric</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-rssac-reports</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the Grafana host to generate RSSAC02 format yaml reports.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dns-stats-visualizer-import-mirror</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Install on the Datastore host to provide an <code>rsync</code> mechanism for file import.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_operation">3. Operation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_dsv_tools">3.1. dsv Tools</h3>
+<div class="paragraph">
+<p>Visualizer comes with a set of commands providing tools to manage and operate the system.</p>
+</div>
+<div class="paragraph">
+<p>Details of each command are given below. Details of how to set up cron jobs for
+ongoing operation of the system are given later in this section.</p>
+</div>
+<div class="paragraph">
+<p>All Visualizer commands have a name beginning <code>dsv-</code> and are documented with
+with manual pages. e.g.:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ man dsv-import</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In (nearly) all cases, they may also be run using the <code>dsv</code> command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv import</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Many commands are useful only on particular Visualizer hosts; for example,
+commands affecting on queue processing are only relevant to the Datastore host,
+and a package install will only install them there. Some commands must be run by the <code>dsv</code> user.</p>
+</div>
+<div class="paragraph">
+<p>Running <code>dsv</code> on its own will display the list of commands available on the host.
+(The list below includes only the commands installed in the default installation.)</p>
+</div>
+<div class="sect3">
+<h4 id="_command_list">3.1.1. Command list</h4>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Visualiser Datastore host commands</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-datastore-setup</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Initial basic configuration of a new datastore host.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-find-node-id</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Given a server name and a node name, find the internal ID of the node. For script use.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-geo-update</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Download the latest MaxMind GeoLite2 database and update the ClickHouse location table.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-import</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Scan the filestore and add new jobs to the processing queue.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-import-freeze</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Freeze processing of all imports. Jobs in the queues will continue to be processed, but
+  <code>dsv-import</code> will not add any more until imports are thawed.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-import-thaw</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Thaw processing of all imports.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-nodes-update</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Read a CSV file describing the nodes and update the node list.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-postgres-update</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Update the PostgreSQL schema on a PostgreSQL host.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-prune</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Report ClickHouse disc usage and optionally delete old ClickHouse data partitions.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-queue-details</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Report per-node counts for for import queues.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-queue-freeze</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Freeze processing of a named job queue. Current jobs will complete, but no further
+  jobs from the queue will be processed until the queue is thawed.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-queue-thaw</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Thaw processing of a named job queue.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-status</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Report on the status of the job queues.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-tld-update</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Download information on top level domains (TLDs) from the IANA website and update
+  the Visualizer TLD info tables.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-worker</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Execute jobs on Visualizer job queues.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Visualiser ClickHouse host commands</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-clickhouse-update</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Update the ClickHouse schema on a ClickHouse host.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Note - the <code>dsv-clickhouse-sys-info</code> command available on the ClickHouse host reports information on a ClickHouse
+system. This is used as a backend to a ClickHouse dictionary; it is not for user use.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 5. Visualiser commands available on all hosts</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-config</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Retrieve Visualizer conflguration items for e.g. external script use.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>dsv-log</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Write a Visualizer log message. For e.g. script usage.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_specifying_node_details">3.2. Specifying node details</h3>
+<div class="paragraph">
+<p>The nameservers recording DNS traffic are known individually as <em>nodes</em>.
+They are grouped by:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Instance</em>. Nodes at the same geographic location form a single instance.</p>
+</li>
+<li>
+<p><em>City</em>. The city where the instance is located.</p>
+</li>
+<li>
+<p><em>Country</em>. The country containing the city.</p>
+</li>
+<li>
+<p><em>Region</em>. The region containing the country.</p>
+</li>
+<li>
+<p><em>Server</em>. The DNS service provided. Organisations may provide more than one DNS
+service; this enables services to be distinguished, and is the highest level grouping.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Visualizer needs to know the details of each node that will be uploading data.
+Node details are held in PostgreSQL on the datastore and made available to ClickHouse.</p>
+</div>
+<div class="paragraph">
+<p>The approach taken to maintenance of node details in Visualizer is to keep
+node information in a comma-separated (CSV) file, with one line per node.
+A sample file is installed in <code>/etc/dns-stats-visualizer/nodes.csv.sample</code>.
+The utility <code>dsv-nodes-update</code> reads the CSV file and updates PostgreSQL.</p>
+</div>
+<div class="paragraph">
+<p>When reading lines from the CSV files, all content at and after <code>#</code> in a line
+is discarded, also any leading or trailing space in the line is also discarded.
+Any empty lines are also ignored.</p>
+</div>
+<div class="paragraph">
+<p>Each remaining input line must contain between 6 and 8 fields inclusive. The fields
+are, in order:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 6. Node details CSV fields</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Server name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the server this node belongs to.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Node name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the node.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Region name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the region the node is sited in.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Country</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the country the node is sited in.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">City</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the city the node is sited in.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instance name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The name of the instance to which the node belongs.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service address</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>(Optional) An IP address which can be used for that particular node. This is used in the optional
+RSSAC reporting module to examine responses from individual nodes. If omitted,
+the default is no address.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Visibility</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>(Optional) The node dashboard visibility. This is one of 4 values:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">all</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Node data is included on all dashboards. This is the default if no value is given.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">test</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Node data is included only on test dashboards, but not on main dashboards.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">main</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Node data is included only on main dashboards, but not on test dashboards.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>No data for this node is included on any dashboards.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Server, node and instance names can contain only alphanumeric characters.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_alternate_names">3.2.1. Alternate names</h4>
+<div class="paragraph">
+<p><em>Server</em> and <em>Node</em> name fields may include an optional alternate name which will also be
+recognised as belonging to that node. The alternate name is given after the primary name, separated
+by <code>|</code>. Grafana will always display the primary name, but the alternate name is also
+recognised when processing input files from disk. This can be useful when re-naming nodes.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_processing_order">3.2.2. Processing order</h4>
+<div class="paragraph">
+<p>Rows from the input file are processed in sequence. If any row contains the same
+server or node name as a previous row, the server or node data will be updated
+to the value in the row, and the values in the previous row will be discarded.
+If supplying alternate names for a server, therefore, the alternate name must appear
+in the last record containing the server. To avoid confusion, it is recommended to specify the
+alternate name for all lines containing the server.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_nodes_csv">3.2.3. Example <code>nodes.csv</code></h4>
+<div class="listingblock">
+<div class="content">
+<pre># Sample nodes.csv file.
+# server, node,      region,        country,  instance, city
+MyTLD,    ns1,       Europe,        GB,       Lon1,     London
+MyTLD,    ns2|oldns, Europe,        GB,       Lon1,     London #oldns still used for file upload
+MyTLD,    ns3,       North America, US,       Wash1,    Washington</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To import nodes into the database after making edits to the <code>nodes.csv</code> file use</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-nodes-update -c /etc/dns-stats-visualizer/dsv.cfg /etc/dns-stats-visualizer/nodes.csv</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_specifying_server_addresses_for_the_server_ip_graph">3.3. Specifying server addresses for the Server IP graph</h3>
+<div class="paragraph">
+<p>The <code>Server IP address</code> graph displays the traffic activity on each IP address
+for the server. You can filter the displayed addresses to a fixed list by
+populating the <code>server_address</code> table in the PostgreSQL <code>dsv</code> database as below.
+This can remove noise from the graph generated by outgoing queries from the server
+that are also captured in the C-DNS file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ psql -d dsv -U dsv
+dsv=&gt; INSERT INTO server_address (address) VALUES
+  ('2001:500:9f::42'),
+  ('::ffff:199.7.83.42');</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_automatically_scheduled_jobs">3.4. Automatically scheduled jobs</h3>
+<div class="paragraph">
+<p>After Visualizer is installed, there are some Visualizer functions that need to be run
+regularly. It is suggested that this is done using <code>cron(8)</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Each should run as the <code>dsv</code>
+user, so if using <code>cron</code> add the details to the <code>crontab</code> for user <code>dsv</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_periodic_import_of_new_c_dns_files">3.4.1. Periodic import of new C-DNS files</h4>
+<div class="paragraph">
+<p>Visualizer expects C-DNS files recorded on the nodes to appear in a file hierarchy
+under directory <code>&lt;Server&gt;/&lt;Node&gt;/incoming</code>. Those directories need to be scanned
+periodically and new files added to the Visualizer queues for processing. This is done
+with the command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-import --source incoming</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A reasonable interval is to run this command every 5 minutes via a <code>crontab</code> entry:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+*/5 * * * * /usr/bin/dsv-import --source incoming</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_recording_visualizer_queue_details">3.4.2. Recording Visualizer queue details</h4>
+<div class="paragraph">
+<p>The command <code>dsv-queue-details</code> reports on the number of jobs waiting in each
+Visualizer queue and the number of errors (job failures) for each queue.</p>
+</div>
+<div class="paragraph">
+<p>The command can optionally record this data to ClickHouse for archive and system
+performance analysis. If you find this useful, you may want to consider recording the
+queue status periodically. To record it evert 5 minutes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+*/5 * * * * /usr/bin/dsv-queue-details --store</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_updating_top_level_domain_tld_information">3.4.3. Updating Top Level Domain (TLD) information</h4>
+<div class="paragraph">
+<p>The default Visualizer installation includes a dashboard <em>QTYPE for Undelegated TLD</em>
+which relies for TLD classification in data in a PostgreSQL table <code>tld_text</code>.</p>
+</div>
+<div class="paragraph">
+<p>TLD data changes periodically as new TLDs are added, or old ones removed.
+The data in this table can be kept up to date by running the command <code>dsv-tld-update</code>.
+You may want to consider running this regularly, perhaps weekly.
+This <code>crontab</code> entry runs it every Sunday at 02:00.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+0 2 * * 0 /usr/bin/dsv-tld-update</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_updating_geolocation_information">3.4.4. Updating GeoLocation information</h4>
+<div class="paragraph">
+<p>The default Visualizer installation includes dashboards displaying country and city
+origins of client queries. To enable this, the data import process uses MaxMind
+GeoLite data to add a geographic location identifier to each raw query/response
+record imported into ClickHouse.
+The Grafana dashboards then rely on a table recording the latitude and longitude
+for each location identifier.</p>
+</div>
+<div class="paragraph">
+<p>Keeping this up to date requires periodically updating two different items:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The MaxMind GeoLite database associating client IP addresses with locations.
+This is updated with the MaxMind <code>geoipupdate</code> command. On Ubuntu, this
+must be run as <code>root</code>.</p>
+</li>
+<li>
+<p>The table used by Grafana queries to map location ID to latitude/longitude.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>It is suggested updating the geolocation data weekly:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Add the following to the <code>root</code> crontab to download fresh data from MaxMind
+at 03:00 every Sunday (see the <code>geoipupdate</code> manual page):</p>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+0 3 * * 0 /usr/bin/geoipupdate</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Add the following to the <code>dsv</code> crontab to download fresh data from MaxMind
+and update the database table used by Grafana also at 03:00 every Sunday.</p>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+0 3 * * 0 /usr/bin/dsv-geo-update</pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_generating_pcaps_and_import_of_archived_data">3.5. Generating PCAPs and import of archived data</h3>
+<div class="paragraph">
+<p>C-DNS files can be converted (in a lossy fashion) into PCAP files using the
+<code>dsv-worker</code> command. This might be done as a 'background' job in order to share
+data - Visualizer provides an option to anonymize such PCAPs. Details are provided in
+<a href="#Appendix C: Generating PCAP files">[Appendix C: Generating PCAP files]</a></p>
+</div>
+<div class="paragraph">
+<p>It is also possible with Visualizer to import previously processed data from the
+<code>cbor</code> directory into the database, in the event the database must be rebuilt.
+Details are provided in <a href="#_appendix_a_importing_archived_data">Section 8.1, &#8220;Appendix A: Importing archived data&#8221;</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pruning">3.6. Pruning</h3>
+<div class="paragraph">
+<p>Over time, query/response data accumulates in a Visualizer system in two places:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Datastore C-DNS files.</strong> Once queued for processing, C-DNS files are moved to per-node
+<code>cbor</code> directories on the datastore.</p>
+</li>
+<li>
+<p><strong>ClickHouse tables.</strong> Raw query/response data is stored in ClickHouse in the main raw table
+and summarised in the various aggregation tables.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Over time, installations will not to manage the ever-increasing storage requirement,
+discarding old data. Visualizer refers to this process as <em>pruning</em>.</p>
+</div>
+<div class="paragraph">
+<p>Pruning can be either an <em>ad-hoc</em> process, carried out manually whenever storage
+utilization passes a threshold, or the same procedures can be run automatically on
+a regular basis.</p>
+</div>
+<div class="sect3">
+<h4 id="_datastore_c_dns_files">3.6.1. Datastore C-DNS files</h4>
+<div class="paragraph">
+<p>Visualizer does not provide any standard mechanism for deleting old files from the datastore.
+Once C-DNS files are imported and moved to <code>cbor</code> node directories, Visualizer makes no
+further use of them.</p>
+</div>
+<div class="paragraph">
+<p>They may therefore be managed by standard system utilities. For example, this command
+uses <code>find(1)</code> to identify and remove candidate C-DNS files:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ find /var/lib/dns-stats-visalizer/cdns -mtime +20 -type f -path **/*.cdns** -exec rm '{}' \;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It will remove all C-DNS files in <code>cbor</code> directoriess and over 20 days old from the datastore
+at <code>/var/lib/dns-stats-visualizer/cdns</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_clickhouse_tables">3.6.2. ClickHouse tables</h4>
+<div class="sect4">
+<h5 id="_table_sizes">3.6.2.1. Table sizes</h5>
+<div class="paragraph">
+<p>The storage required for the ClickHouse tables will obviously depend on the traffic content and
+volumes, and how successful the aggregations are.</p>
+</div>
+<div class="paragraph">
+<p>Purely as a guide, we give figures for a busy Root server that sees 17 billion
+queries per day (~200 kqps). ClickHouse uses around 580 Gb daily to store the raw data,
+and around 15Gb daily for the 5 minute aggregated data.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_table_partitions">3.6.2.2. Table partitions</h5>
+<div class="paragraph">
+<p>A characteristic of the ClickHouse database is that it cannot delete <em>individual</em>
+records from its tables. However, all data added to Vizualizer tables is added to
+'partioned' tables, and in those tables ClickHouse can delete <em>partitions</em>.</p>
+</div>
+<div class="paragraph">
+<p>In a typical Visualizer installation, the size of the raw query/response data table is
+considerably (i.e. order or orders of magnitude) larger than the aggregated tables.
+It is therefore desirable to be able to set different age thresholds for raw and
+aggregated data.</p>
+</div>
+<div class="paragraph">
+<p>By default, ClickHouse partitions table data into monthly partitions.
+Our experience with a large data volume installation is that this is too coarse;
+the volumes of each individual partition can be too significant a fraction of the
+total available storage for best operational flexibility.
+For this reason, Visualiser specifies weekly partitions when creating its tables.
+It is recommended that you consider the question of partition size, given your likely
+volumes and available storage.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_dsv_prune">3.6.2.3. <code>dsv-prune</code></h5>
+<div class="paragraph">
+<p>For convenience, and to ensure consistency between different hosts in a
+ClickHouse cluster that uses multiple hosts, pruning ClickHouse Visualizer
+tables is done with the <code>dsv-prune</code> command. This command is run from the
+datastore, and by default reports the current disc utilisation.</p>
+</div>
+<div class="paragraph">
+<p>If the utilisation exceeds a threshold (default 80%), you can specify that
+partitions older than a given number of days old should be deleted (default is
+365 days). It deals with either raw or aggregated data separately, so you can
+adjust usage threshold and age values to the two types of data separately. We
+recommend always using the <code>--dry-run</code> flag when running manually to get a preview
+of what data will be deleted.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-prune -t 70 -d raw -a 30
+$ dsv-prune -t 70 -d 5min -a 150</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Once you are happy with your parameters, this can also be run periodically from
+cron to control disk usage on the system. In this case the <code>--force</code> flag must be used,
+to override the user confirmation <code>dsv-prune</code> normally requires before deleting
+a partition.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_administration">4. Administration</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_security_notes">4.1. Security notes</h3>
+<div class="paragraph">
+<p>System security issues for e.g. ClickHouse, PostgreSQL and other standard
+components of Visualizer are out of scope for this manual. Installers are
+expected to be competent in such matters rather than rely on this document.</p>
+</div>
+<div class="paragraph">
+<p>However, one important consideration is highlighted here relating to Grafana
+deployment that may not be immediately obvious. That is, with the default
+install described here, any user who has access to the Grafana server also has
+direct query access to all data in the database including that in the <code>raw</code>
+tables. This may be acceptable for a deployment within an organisation but if
+deploying a publicly accessible dashboard more security measures should be put
+in place. The following section provides more details.</p>
+</div>
+<div class="sect3">
+<h4 id="_grafana_data_access">4.1.1. Grafana data access</h4>
+<div class="paragraph">
+<p>To use Grafana with Visualizer, Grafana installations need to configure a data source
+that gives Grafana access to the Visualizer ClickHouse database.
+In the sample packaged installation, this is done by configuring a ClickHouse
+user with read-only access to the Visualizer ClickHouse databases.</p>
+</div>
+<div class="paragraph">
+<p>These databases include the raw query/response data, which in turn includes the
+IP address of the client making the request. This address may, of course,
+be regarded as Personally Identifiable Information (PII) in your legal jurisdiction,
+and require some level of protection.</p>
+</div>
+<div class="paragraph">
+<p>No existing Grafana dashboard provided by Visualizer reports on
+individual IP addresses, though there are some that report down to
+subnet level. However, it is important to realise that Grafana runs
+the queries it uses to collect information for a dashboard on the
+client machine of the end user. This means that it is possible for any
+technically adept user to construct their own queries; the mere fact
+that individual client addresses are not shown in a dashboard does
+<strong>not</strong> mean that client addresses cannot be accessed. In short, there
+is nothing to stop any user with access to the Grafana dashboards
+collecting information from any ClickHouse table accessible to Grafana.</p>
+</div>
+<div class="paragraph">
+<p>Commonly employed techniques for limiting access include more complex schemas
+separating raw from aggregated data, use of proxies and allow-listing of queries.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_gearman_queues">4.2. Gearman queues</h3>
+<div class="sect3">
+<h4 id="_overview">4.2.1. Overview</h4>
+<div class="paragraph">
+<p>Each datastore runs an instance of the <a href="http://gearman.org">GearMan</a> server.
+GearMan is a simple and lightweight queue manager.</p>
+</div>
+<div class="paragraph">
+<p>The following queues are maintained by Gearman:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>cdns-to-tsv</code>. Convert C-DNS file to TSV.</p>
+</li>
+<li>
+<p><code>cdns-to-pcap</code>. Convert C-DNS file to PCAP.</p>
+</li>
+<li>
+<p><code>import-tsv</code>. Import the TSV file data into the ClickHouse database and delete the TSV file.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Visualizer processing uses a directory <code>incoming/pending</code> as a workspace to
+track/store files that are currently referenced by jobs in the Gearman queues:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When jobs are added to the <code>cdns-to-tsv</code> and <code>cdns-to-pcap</code> queues a hard link
+is also created in the <code>incoming/pending</code> or <code>pcap/pending</code> directory to the
+C-DNS file that the job will process.</p>
+</li>
+<li>
+<p>All jobs in the <code>import-tsv</code> queue reference a TSV file in the <code>incoming/pending</code>
+directory waiting for import into ClickHouse.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Therefore in a running system the <code>pending</code> directory contents and the Gearman
+queues should always be in sync.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_queue_processing">4.2.2. Queue processing</h4>
+<div class="paragraph">
+<p>One or more <code>dsv-worker</code> processes should always be running.
+They register with GearMan as potential consumers of jobs from
+all of the queues, and wait for GearMan to assign them jobs from the queues.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The packaged system uses <a href="http://supervisord.org/"><code>supervisor</code></a>
+to manage worker processes.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>When the <code>dsv-import</code> cron job runs it</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>scans all the <code>incoming</code> directories and creates a hard link in <code>incoming/pending</code> to all C-DNS files in <code>incoming</code>,  and then</p>
+</li>
+<li>
+<p>submits a job for each file to the <code>cdns-to-tsv</code> queue in GearMan.
+A similar process occurs for the <code>cdns-to-pcap</code> queue.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>GearMan notices the job waiting in the <code>cdns-to-tsv</code> queue and</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Assigns it to the first available <code>dsv-worker</code> process. Since this is a <code>cdns-to-tsv</code> job
+the <code>dsv-worker</code> hands processing off to <code>dsv-cdns-to-tsv</code> which in turn
+calls <code>/usr/bin/inspector</code> to do the actual conversion.</p>
+</li>
+<li>
+<p>On successful conversion the hard link is removed and the job is removed from the
+<code>cdns-to-tsv</code> queue.</p>
+</li>
+<li>
+<p>The resulting TSV file is added to the <code>import-tsv</code> queue.</p>
+</li>
+<li>
+<p>The C-DNS file is then moved to the <code>cbor</code> directory.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>GearMan notices the job waiting in the <code>import-tsv</code> queue and</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Assigns it to the first available <code>dsv-worker</code> process. Since this is a <code>import-tsv</code> job the
+<code>dsv-worker</code> hands processing off to <code>dsv-import-tsv</code> which uses
+<code>/usr/bin/clickhouse-client</code> to insert the data into the ClickHouse database.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Visualizer also reads <code>dsv.filter</code> to allow fine grained control of node processing.
+See the manual page for <code>dsv-import</code> for details.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_job_processing">4.2.3. Job processing</h4>
+<div class="paragraph">
+<p>A <code>dsv-worker</code> process executes a job by running an executable named after the queue
+(e.g. items from the <code>cdns-to-tsv</code> queue are passed to <code>dsv-cdns-to-tsv</code>) and
+passing the filename (which will be the hard link from the <code>pending</code> directory) as the argument.
+The <code>dsv-worker</code> process then monitors the script exit status.
+The following statuses are recognised:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 7. Queue job exit statuses</caption>
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 85.7143%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Status</th>
+<th class="tableblock halign-left valign-top">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Success. The input file is deleted.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job failure.</p>
+<p class="tableblock">  The input file processing failed. The failed input file is moved
+  to a directory <code>error-&lt;queue-name&gt;</code> under the
+  node directory in the import file hierarchy, and the failure (with stdout and
+  stderr from the process) logged.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transient job failure.</p>
+<p class="tableblock">  The input file processing failed for reasons that may be
+  transient. If the job has already been retried a number
+  of times (by default 5), the job is treated as failed and processed as for exit
+  code 1. Otherwise the failure is logged and the job is re-entered
+  into the queue. The worker then sleeps for a short time (by default 5 seconds) before
+  accepting another queued job, thus (hopefully) getting the job processed by
+  another worker, in case the reason for the failure was due to a resource limitation
+  peculiar to that worker.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Other value, by convention 99</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job failure due to infrastructure reasons.</p>
+<p class="tableblock">  The job failed because some required infrastructure was not present. For
+  example a required program is not installed.
+  The job is left on the queue, and the worker exits, logging the
+  reason for failure.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>So looking at the content of the <code>error-*</code> directories can indicate the state
+of the system.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_queue_persistency">4.2.4. Queue persistency</h4>
+<div class="paragraph">
+<p>Visualizer uses non-persistent Gearman queues for all queues. The
+rationale for using this approach rather than GearMan persistent queues is to
+allow operator intervention for file processing management in the event of problems.</p>
+</div>
+<div class="paragraph">
+<p>With non-persistent queues if the GearMan server is stopped or restarted, all
+queue entries in Gearman are lost. However because Visualizer uses the <code>pending</code>
+workspace to track the files to be processed, this means that when Gearman is
+stopped, the contents of the <code>pending</code> workspace act as a persistent record of
+the queue contents.</p>
+</div>
+<div class="paragraph">
+<p>Individual files can then be added/removed to the <code>pending</code> workspace by
+manipulating the hard links or TSV files.</p>
+</div>
+<div class="paragraph">
+<p>When ready to resume the import, the Gearman queues can be recreated
+('reloaded') from the <code>pending</code> workspace contents by manually running
+the <code>dsv-import</code> command with the correct flags, e.g.:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell-session hljs" data-lang="shell-session">dsv-import -s pending</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternatively operators can decide to not reload the queues but recover in another way.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+You may want to consider automatically reloading GearMan queues
+when GearMan restarts, for example after a reboot. In the packaged system
+this can be done by creating <code>/etc/systemd/system/gearman-job-server.service.d</code>
+containing:
+</td>
+</tr>
+</table>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Service]
+ExecStartPost=/usr/bin/dsv-import -s pending</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_balancing_work_between_worker_processes">4.2.5. Balancing work between worker processes</h4>
+<div class="paragraph">
+<p>GearMan allows one of three priority levels (High, Normal, Low) to be assigned
+to each job. Higher priority jobs are taken from the queue for processing
+before lower priority jobs.</p>
+</div>
+<div class="paragraph">
+<p>Currently Visualizer submits all jobs with Normal priority, with one exception:
+re-importing C-DNS files from the <code>cbor</code> directory. Such jobs re-converting old
+archives are submitted at Low priority; it is assumed that any processing of fresh
+incoming data (i.e. <em>live</em> data) should take priority.</p>
+</div>
+<div class="paragraph">
+<p><code>dsv-worker</code> processes by default register to process jobs from any queue.
+When a process registers to process multiple queues, GearMan retrieves
+jobs from the last registered queue first. The order in which queues are registered
+is set in configuration; by default, it is <code>cdns-to-pcap</code>, <code>cdns-to-tsv</code> and
+<code>import-tsv</code>. Jobs from <code>import-tsv</code> are therefore processed first, then
+<code>cdns-to-tsv</code> and finally <code>cdns-to-pcap</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In general, conversion from C-DNS to either PCAP or TSV takes much longer than
+import into ClickHouse, so the above ordering is a reasonable default.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>In a high-traffic environment where a datastore is running lots of worker processes,
+it has been found it can be advantageous to reserve a small number of workers
+for import only, to ensure imports keep flowing. Otherwise all workers can
+be doing conversion, and TSV for import can be kept waiting until a worker
+finishes conversion. With large C-DNS files, this can result in a wait of minutes.
+It is possible to arrange for some <code>dsv-worker</code> processes to be started with a
+list of queues they are to ignore:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-worker --ignore-queue cdns-to-tsv --ignore-queue cdns-to-pcap</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_advanced_configuration">5. Advanced Configuration</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_visualizer_configuration">5.1. Visualizer configuration</h3>
+<div class="sect3">
+<h4 id="_configuration_file">5.1.1. Configuration file</h4>
+<div class="paragraph">
+<p>Visualizer commands have built-in configuration defaults, and look to override these by
+reading configuration from configuration files in a succession of locations:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>/etc/dns-stats-visualizer/dsv.cfg</code></p>
+</li>
+<li>
+<p><code>/etc/dns-stats-visualizer/private.cfg</code></p>
+</li>
+<li>
+<p><code>~/.dsv.cfg</code></p>
+</li>
+<li>
+<p><code>~/.dsv.private.cfg</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In normal operation configuration is under <code>/etc/dns-stats-visualizer</code>. Typically most
+configuration is in world readable file <code>/etc/dns-stats-visualizer/dsv.cfg</code>.
+Sensitive configuration, such as passwords, can be
+place in <code>/etc/dns-stats-visualizer/private.cfg</code>,
+with file access permissions allowing reading only by selected users.</p>
+</div>
+<div class="paragraph">
+<p>The format of a configuration file is similar to Windows INI files; the start of a group is
+indicated by a line <code>[&lt;group&gt;]</code>, and individual entries are of the form <code>&lt;entry&gt;=&lt;value&gt;</code>.
+A sample configuration file is included in the install packages.
+Full details on available configuration options are in the <code>dsv.cfg(5)</code> manual page.</p>
+</div>
+<div class="paragraph">
+<p>The following table lists notable configuration items that you are likely to want to change.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 8. Notable configuration items</caption>
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Setting</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><div class="content"><div class="paragraph">
+<p>datastore</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>path</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Path to the root directory of the C-DNS file storage.
+Default <code>/var/lib/dns-stats-visualizer/cdns</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>cdns_file_pattern</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Filename <code>glob(7)</code> pattern matching incoming C-DNS files.
+Default <code>*.cdns.xz</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>user</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The user that owns or has write access to the C-DNS file storage hierarchy.
+Default <code>dsv</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><div class="content"><div class="paragraph">
+<p>postgres</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>user</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Username for PostgreSQL access.
+Default <code>dsv</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>password</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Password for PostgreSQL access.
+Default <code>dsv</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="5"><div class="content"><div class="paragraph">
+<p>clickhouse</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>servers</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Hostnames of all servers in the ClickHouse cluster. Separate names of multiple servers
+with a comma. Example: <code>dsv-clickhouse1,dsv-clickhouse2,dsv-clickhouse3,dsv-clickhouse4</code>.
+Default: <code>dsv-clickhouse</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>dbdir</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The directory under which ClickHouse stores its data. This value must agree with the
+<code>&lt;path&gt;</code> setting in ClickHouse&#8217;s configuration. If you are operating a ClickHouse cluster,
+all members of the cluster must use the same directory path.
+Default <code>/var/lib/clickhouse</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>import-server</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The ClickHouse server to use when importing new raw query/response data.
+Default <code>dsv-clickhouse</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>user</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Username for ClickHouse access.
+Default <code>dsv</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>password</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Password for ClickHouse access.
+Default <code>dsv</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>geo</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>licencekey</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>MaxMind licence key.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="sect4">
+<h5 id="_logging">5.1.1.1. Logging</h5>
+<div class="paragraph">
+<p>Visualizer commands produce logging. Any errors are always logged, and
+some commands also produce status update log messages,
+For example, <code>dsv-worker</code> logs the start of each job and successful
+completion at DEBUG level.</p>
+</div>
+<div class="paragraph">
+<p>What gets logged is also controlled by the main configuration.
+By default, log messages of priority INFO or greater are logged to the
+system logging facility.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[logger_root]
+level=INFO
+handlers=syslog</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To log at level DEBUG:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[logger_root]
+level=DEBUG</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To log a level DEBUG message to file <code>/tmp/visualizer.log</code> with an
+explicit message format:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[handler_fileHandler]
+class=FileHandler
+level=DEBUG
+formatter=simpleFormatter
+args=('/tmp/visualizer.log', 'w')
+
+[formatter_simpleFormatter]
+format=%(asctime)s - %(name)s - %(levelname)s - %(message)s
+datefmt=
+
+[logger_root]
+level=DEBUG
+handlers=fileHandler</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the default configuration the Gearman library logging is seperately configured:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[logger_gear]
+level=ERROR
+qualname=gear
+propagate=0
+handlers=syslog</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>By default the Gearman library logging is ERROR;
+lower levels produce a lot of logging for every queue interaction,
+and this makes it difficult to distinguish Visualizer-level logging.
+To date, no notable problem has been found in use of GearMan,
+so the logging is left at the ERROR level.</p>
+</div>
+<div class="paragraph">
+<p>There are many other possibilities for configuring logging, from where to send log
+output to how it is formatted. Details can be teased out of
+<a href="https://docs.python.org/3/howto/logging.html" class="bare">https://docs.python.org/3/howto/logging.html</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_clickhouse_configuration">5.2. ClickHouse configuration</h3>
+<div class="paragraph">
+<p>The  <code>dns-stats-visualizer-clickhouse-server</code> package installs
+sample ClickHouse configurations in <code>.xml.dsv</code> files in
+<code>/etc/clickhouse-server/config.d</code> and <code>/etc/clickhouse-server/users.d</code>.
+If you are not familiar with ClickHouse configuration, consult the
+<a href="https://clickhouse.tech/docs/en/operations/configuration-files/">ClickHouse documentation</a>.
+This section highlights aspects of those installed configuration files that are important
+when configuring ClickHouse for use with Visualizer.</p>
+</div>
+<div class="paragraph">
+<p>Note that to use any of these with ClickHouse you must rename them from <code>.xml.dsv</code>
+to <code>.xml</code>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 9. ClickHouse configuration for Visualizer</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>config.d/cluster.xml.dsv</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Configure a ClickHouse cluster <code>dsv</code>, The supplied Visualizer ClickHouse schema (DDL)
+files assume a cluster named <code>dsv</code> is in use. They create ClickHouse <code>Distributed</code> tables
+used by Grafana to refer to cluster-wide data sets; these tables specify that the underlying
+per-ClickHouse-host tables are distributed across all hosts that are members of cluster <code>dsv</code>.
+Even if only one ClickHouse host is being used, this cluster must still be defined.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>config.d/compresson.xml.dsv</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Configure compression used by ClickHouse when storing table data on disc.
+The raw query/response data, in particular, is very compressible. It is suggested to
+configure ClickHouse to use <code>zstd</code> compression as a good balance between
+high compression and low overhead.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>config.d/config.xml.dsv</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Miscellaneous configuration settings for ClickHouse:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Listen for connections to ClickHouse from any host.</p>
+</li>
+<li>
+<p>Log to files under <code>/var/log/clickhouse-server/</code>.</p>
+</li>
+<li>
+<p>Set the server time zone to UTC. This is currently required by Visualizer.</p>
+</li>
+<li>
+<p>Read ClickHouse dictionary definitions from directory <code>dictionaries.d</code>
+under the standard ClickHouse configuration directory,</p>
+</li>
+</ol>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>users.d/profiles.xml.dsv</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Set memory limit for processing a single query, and create a profile <code>readonly</code> in which
+the profile user cannot write to the ClickHouse database.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>users.d/users.xml.dsv</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Configure two ClickHouse users:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>dsv</code>. Alllow connections to this user from anywhere, require a password (default <code>dsv</code>),
+and permit writing to the database. Used by the datastore import process.</p>
+</li>
+<li>
+<p><code>dsv-main</code>. Alllow connections to this user from anywhere, don&#8217;t require a password,
+and forbid writing to the database. This is a suitable user for Grafana to connect using.</p>
+</li>
+</ol>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_grafana_configuration">5.3. Grafana configuration</h3>
+<div class="paragraph">
+<p>Refer to <a href="Overview_and_Basic_install.html#_installing_grafana_hosts">Installing Grafana hosts</a>
+for the minimum necessary Grafana configuration when installing Visualizer.</p>
+</div>
+<div class="paragraph">
+<p>Then it is useful to you familiarise yourself with the Grafana documentation, particularly
+as it relates to
+<a href="https://grafana.com/docs/grafana/latest/manage-users/">user managment</a>,
+<a href="https://grafana.com/docs/grafana/latest/administration/provisioning/">provisioning</a>,
+and the
+<a href="https://grafana.com/grafana/plugins/vertamedia-clickhouse-datasource">ClickHouse plugin</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The sample datasource provisioning files supplied with Visualizer specify using POST
+  HTTP transactions for sending queries to ClickHouse. This is due to limits on the length
+  of queries that can be submitted when using the default GET. It is easily possible that queries,
+  particularly in installations with hundreds of nodes configured, comfortably overflow
+  the GET limit.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_optional_modules">5.4. Optional modules</h3>
+<div class="sect3">
+<h4 id="_rssac_reports">5.4.1. RSSAC reports</h4>
+<div class="paragraph">
+<p>Visualizer includes optional modules useful for generating RSSAC reports.
+Published for root zone operators, these reports are documented in
+<a href="https://www.icann.org/groups/rssac/documents">ICANN document</a>
+RSSAC002.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Visualizer does not implement the <code>zone-size</code> metric.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>In the packaged Visualizer, the installed dashboards include displays
+showing the quantities described in the RSSAC specification.
+The specification also describes a standard report, a directory structure
+containing YAML text files containing measurements and graph images.</p>
+</div>
+<div class="paragraph">
+<p>Optional package <code>dns-stats-visualizer-rssac-reports</code> can be installed on the
+Grafana host and adds a command <code>dsv-rssac-rssac-reports</code> which can be used to
+generate reports into a specified output directory.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, the standard footer
+(<code>grafana/common/footer.html</code>) appended to each generated
+Grafana dashboard includes a link to a directory containing these
+reports. To provide reports linked from the dashboards, you will need
+to install a web server serving the directory hierarchy generated by
+<code>dsv-rssac-reports</code> on the <code>dsv-grafana</code> host.</p>
+</div>
+<div class="paragraph">
+<p>A <code>cron</code> job can be configured on the Grafana host to generate RSSAC reports on a daily basis.
+By default reports are generated for the day 1 week in the past.
+This time delay is suggested to ensure that all data for the nodes has been
+uploaded when the report is run.
+<code>dsv-rssac-reports</code> uses the ClickHouse user and
+password to access ClickHouse, and so if a private password is in use
+will need to be run by a user with access to that. A suitable <code>crontab</code> entry
+to run the job at 3am daily would be:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># m h  dom mon dow   command
+0 3 * * * /usr/bin/dsv-rssac-reports --output-dir &lt;output dir&gt; --report all --server &lt;server name&gt;</pre>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_rssac_load_time">5.4.1.1. RSSAC <code>load-time</code></h5>
+<div class="paragraph">
+<p>One of the items in RSSAC reporting is the load time, the time elapsed
+between a zone update and the update being served by each of the
+nodes in a server.</p>
+</div>
+<div class="paragraph">
+<p>The package <code>dns-stats-visualizer-rssac-notify</code> that can be installed on the
+Datastore host includes two new commands that together perform the measurements
+and add the data to ClickHouse.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>dsv-rssac-notify</code>. Given a zone serial ID, this sends requests to each
+node with configured service address (see <a href="#_specifying_node_details">Section 3.2, &#8220;Specifying node details&#8221;</a>)
+and records the elapsed time before it receives confirmation
+that the zone is updated to the new serial ID.</p>
+</li>
+<li>
+<p><code>dsv-rssac-daemon</code>. One method for the central authority in a zone to indicate that
+new zone data has been uploaded is to send a NOTIFY message to all interested
+parties containing the new serial ID. <code>dsv-rssac-daemon</code> is designed to be a daemon
+run from <code>systemd</code> that listens on a configured socket for NOTIFY messages, and if
+it receives a NOTIFY with a serial ID, it runs <code>dsv-rssac-notify</code>, passing it the
+new serial ID. After installing, the daemon must be enabled and started with
+<code>systemctl</code> in the normal <code>systemd</code> manner.</p>
+<div class="paragraph">
+<p>The package includes <code>systemd</code> socket and service definitions. These listen for
+  NOTIFY messages via IPv4 and IPv6 on port 53, and run <code>dsv-rssac-daemon</code> as
+  user <code>dsv</code>.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_input_mirroring">5.4.2. Input mirroring</h4>
+<div class="paragraph">
+<p>It is sometimes useful for testing purposes to take a feed of incoming C-DNS files from
+an existing production datastore and duplicate them into a test datastore.
+The package <code>dns-stats-visualizer-import-mirror</code> which can be installed on the Datastore host adds a daemon
+<code>dsv-import-mirror</code>, to be run from <code>systemd</code> on the origin datastore.
+Once running, any new file created in an <code>incoming</code> directory has a hard link
+created to it in a parallel directory structure.</p>
+</div>
+<div class="paragraph">
+<p>This parallel directory structure can then be periodically copied by a separate
+target datastore. For example, the following command could be run
+periodically on a target host to obtain copies of the incoming files from the
+main datastore:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>$ rsync --archive --remove-source-files &lt;datastore host&gt;:&lt;mirror dir&gt;/ &lt;datastore base dir&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_customising_an_installation">6. Customising an installation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section covers installation from a more general view;
+it is aimed at the practiced administrator who wants to know how
+a Visualizer install can be adapted to a configuration appropriate to their
+requirements and local policies. It should be read in conjunction with the
+Overview and Basic Installation document.</p>
+</div>
+<div class="sect2">
+<h3 id="_visualizer_configuration_file">6.1. Visualizer configuration file</h3>
+<div class="paragraph">
+<p>Datastore and ClickHouse hosts all require the Visualizer configuration
+<code>/etc/dns-stats-visualizer/dsv.cfg</code>. You may also want to
+accompany this with <code>/etc/dns-stats-visualizer/private.cfg</code>
+with restricted access rights. See <a href="#_configuration_file">Section 5.1.1, &#8220;Configuration file&#8221;</a>.</p>
+</div>
+<div class="paragraph">
+<p>It is recommended that the same configuration files are installed on all
+datastore and ClickHouse hosts.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_datastore_host_installation">6.2. Datastore host installation</h3>
+<div class="sect3">
+<h4 id="_pre_requisites">6.2.1. Pre-requisites</h4>
+<div class="paragraph">
+<p>A datastore host requires the following pre-requisite components:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The ClickHouse command line client.</p>
+</li>
+<li>
+<p>GearMan job server.</p>
+</li>
+<li>
+<p>DNS-STATS inspector.</p>
+</li>
+<li>
+<p>Python3 PostgreSQL and GearMan libraries.</p>
+</li>
+<li>
+<p>MaxMind database library and <code>geoipupdate</code> utility.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In addition, at least one datastore host must have a
+PostgreSQL installed.</p>
+</div>
+<div class="paragraph">
+<p>ClickHouse and DNS-STATS inspector require separate package archives
+on Ubuntu Bionic.</p>
+</div>
+<div class="paragraph">
+<p>The <code>dns-stats-visualizer-import</code> package installs the listed pre-requisites
+and all Visualizer components for a datastore. As not every every datastore
+needs a PostgreSQL server installed, the PostgreSQL server is <strong>not</strong> a package
+pre-requisite.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configurable_items">6.2.2. Configurable items</h4>
+<div class="paragraph">
+<p>By default C-DNS files are configured to be held under
+<code>/var/lib/dns-stats-visualizer/cdns</code>, which on install
+is owned by <code>root</code>. Default configuration, however, assumes
+the files will be owned by a user <code>dsv</code>. The filestore location
+and owning user are both configurable.</p>
+</div>
+<div class="paragraph">
+<p>Worker processes and any command that freezes or thaws
+queue processing will attempt to set their UID/GID to the owning user.
+In practice, then:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Queue worker processes need to be configured to be run as the owning user.</p>
+</li>
+<li>
+<p><code>dsv-import</code> can be run by any user that has write permission
+on the filestore. It is strongly recommended, though, that it is always
+run as the owning user.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The PostgreSQL user is by default configured as <code>dsv</code>. You can configure
+an alternate username for PostgreSQL, but you can&#8217;t change the PostgreSQL
+database name. This has to be <code>dsv</code>. It must be possible for the configured
+PostgreSQL user to access the PostgreSQL <code>dsv</code> database as the configured
+user with the configured password from the local host and
+all Visualizer ClickHouse hosts.</p>
+</div>
+<div class="sect4">
+<h5 id="_postgresql_server">6.2.2.1. PostgreSQL server</h5>
+<div class="paragraph">
+<p>If more than one datastore is configured in a Visualizer system, it is
+not strictly necessary to install PostgreSQL on each datastore,
+and to just use a single PostgreSQL on one datastore.
+In that case, you will need to either restrict running all commands that
+update PostgreSQL tables to the datastore running the PostgreSQL server
+or to specify in the configuration file the
+host to which PostgreSQL connections should be made.</p>
+</div>
+<div class="paragraph">
+<p>Alternatively, you can configure a PostgreSQL server on each datastore, and
+configure PostgreSQL replication from the designated master.
+Again, commands updating PostgreSQL can only be successfully run on the
+designated master, but the default configuration will work for other cases.
+This will allow different ClickHouse hosts to have their ODBC connection
+configured to access different datastores. The volume of PostgreSQL
+traffic to datastores is not generally significant, but this does allow
+the possibility of spreading that load if it does become significant.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_clickhouse_host_installation">6.3. ClickHouse host installation</h3>
+<div class="sect3">
+<h4 id="_pre_requisites_2">6.3.1. Pre-requisites</h4>
+<div class="paragraph">
+<p>A ClickHouse host requires the following pre-requisite components:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The ClickHouse server and command line client.</p>
+</li>
+<li>
+<p>ODBC access to PostgreSQL.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>ClickHouse requires separate package archives on Ubuntu Bionic.</p>
+</div>
+<div class="paragraph">
+<p>The <code>dns-stats-visualizer-clickhouse</code> package installs the above
+and all Visualizer components for a ClickHouse host.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configurable_items_2">6.3.2. Configurable items</h4>
+<div class="sect4">
+<h5 id="_clickhouse">6.3.2.1. ClickHouse</h5>
+<div class="paragraph">
+<p>The <code>dns-stats-visualizer-clickhouse</code> package includes sample
+ClickHouse configuration files. These declare:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A single-host ClickHouse cluster named <code>dsv</code>.</p>
+</li>
+<li>
+<p>Two ClickHouse users, both with access from any network address.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>dsv</code>. Read/write access, used by datastore to add data to ClickHouse.</p>
+</li>
+<li>
+<p><code>dsv_main</code>.  Read-only access, used by Grafana hosts to query data.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A generous memory limit for a single query.</p>
+</li>
+<li>
+<p><code>zstd</code> compression on data storage.</p>
+</li>
+<li>
+<p>Logging location.</p>
+</li>
+<li>
+<p>UTC server timezone.</p>
+</li>
+<li>
+<p>Dictionary definitions for the dictionaries using PostgreSQL data.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The sample configuration files are designed for use with minimal
+change in the walk-though in the installation manual.
+The items therein do not necessarily have to appear in a production ClickHouse configuration.
+The items that <strong>must</strong> be configured for all ClickHouse
+servers used in Visualizer are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>There must be a cluster named <code>dsv</code>.</p>
+</li>
+<li>
+<p>UTC server timezone. For various reasons, not least ease of distribution,
+the Python ClickHouse driver used in Visualizer is modified from the
+standard version. The modified version only supports servers with
+UTC timezone.</p>
+</li>
+<li>
+<p>The dictionary definitions that the install places
+under <code>/etc/clickhouse-server/dictionaries.d</code> must be loaded.</p>
+</li>
+<li>
+<p>A ClickHouse user datastores can use for adding new data.</p>
+</li>
+<li>
+<p>A ClickHouse user Grafana can use for querying.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It is expected that production ClickHouse installations will frequently be multi-host
+clusters. All the tables used by other parts of Visualizer therefore use the
+ClickHouse Distributed table engine, configured with a cluster name <code>dsv</code>.</p>
+</div>
+<div class="paragraph">
+<p>The details of how a cluster is configured, what shard replication is used, if any,
+and so on are matters for the ClickHouse administrator.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_clickhouse_cluster_data_distribution">6.3.2.2. ClickHouse cluster data distribution</h5>
+<div class="paragraph">
+<p>When running Visualizer with a ClickHouse cluster, the question of how data is
+distributed across the cluster is important. This section outlines the approach taken
+in Visualizer, and should be read in conjunction with the
+<a href="https://clickhouse.tech/docs/en/engines/table-engines/special/distributed/">ClickHouse documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>All Visualizer tables are created as a local table for the individual cluster host with a name
+ending <code>Shard</code>. These are collected into cluster-wide tables using the <code>Distributed</code> table
+engine.</p>
+</div>
+<div class="paragraph">
+<p>The core assumptions in Visualizer with regard to clustering are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>All cluster hosts are of similar specification.</p>
+</li>
+<li>
+<p>There is no operational reason to prefer one cluster host over another when
+storing data for a particular node.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Given these assumptions, therefore, for tables where data is being
+added from external sources, Visualizer specifies a sharding key
+<code>rand()</code>, distributing data evenly across the cluster. To accomodate clusters
+with hosts of differing storage capacity, the weights assigned to the cluster hosts
+can be varied as decribed in the ClickHouse documentation.</p>
+</div>
+<div class="paragraph">
+<p>On the basis of our operational experience, <code>dsv-import-tsv</code> also sets the
+<a href="https://clickhouse.tech/docs/en/operations/settings/settings/#insert_distributed_sync">ClickHouse flag <code>insert_distributed_sync</code></a> to 1 when inserting raw data.
+This ensures that the INSERT does not complete until all shards are updated.
+This will serve to highlight problems with inter-shard communication in the cluster,
+and keep the queue backlog visible in Visualizer.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_odbc">6.3.2.3. ODBC</h5>
+<div class="paragraph">
+<p>The sample <code>/etc/odbc.ini</code> file will need the following items set
+to match Visualizer configuration:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The PostgreSQL datastore hostname.</p>
+</li>
+<li>
+<p>The PostgreSQL user.</p>
+</li>
+<li>
+<p>The PostgreSQL password.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_grafana_host_installation">6.4. Grafana host installation</h3>
+<div class="sect3">
+<h4 id="_pre_requisites_3">6.4.1. Pre-requisites</h4>
+<div class="paragraph">
+<p>A Grafana host requires the following pre-requisite components:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Grafana server.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>It is strongly recommended to use the separate package archives published by
+Grafana on Ubuntu Bionic.</p>
+</div>
+<div class="paragraph">
+<p>The <code>dns-stats-visualizer-grafana-main</code> package installs the above
+and all Visualizer components for a Grafana host serving the example
+production Grafana dashboards.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configurable_items_3">6.4.2. Configurable items</h4>
+<div class="paragraph">
+<p>Apart from the items noted in the install walkthrough, no other Grafana
+configuration options need to be changed.</p>
+</div>
+<div class="sect4">
+<h5 id="_changing_the_organisation_name">6.4.2.1. Changing the Organisation Name</h5>
+<div class="paragraph">
+<p>You can create new organisation names in Grafana.
+However the provisioned dashboards reference organisations by ID not name.
+If you only need one organisation then the simplest solution is to rename <code>Main.org</code>.</p>
+</div>
+<div class="paragraph">
+<p>If you do this on the main dashboard then you also need to edit
+<code>/etc/grafana/grafana.ini</code> and set <code>[auth.anonymous] org_name</code> to the
+new organisation name.
+Then restart Grafana.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_developing">7. Developing</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_source_code">7.1. Source code</h3>
+<div class="sect3">
+<h4 id="_pre_requisites_4">7.1.1. Pre-requisites</h4>
+<div class="sect4">
+<h5 id="_python_version">7.1.1.1. Python version</h5>
+<div class="paragraph">
+<p>Visualizer commands and the build process for Grafana dashboards use Python.
+Python3 is used throughout. As the reference system is Ubuntu Bionic, you should
+assume the available Python version is Python 3.6.9.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_documentation">7.1.1.2. Documentation</h5>
+<div class="paragraph">
+<p>Documentation is built using <a href="https://asciidoctor.org/">AsciiDoctor</a>.
+This is available on Bionic in package <code>asciidoctor</code>.</p>
+</div>
+<div class="paragraph">
+<p>Documentation PDF is generated with
+<a href="https://asciidoctor.org/docs/asciidoctor-pdf/">AsciiDoctor PDF</a>.
+On Bionic, this must be installed as a Ruby gem following the instructions
+on the AsciiDoctor PDF website. It is packaged on later Ubuntu releases
+as <code>ruby-asciidoctor-pdf</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_installing">7.1.2. Installing</h4>
+<div class="paragraph">
+<p>You can obtain Visualizer code from the master Git repository at
+<a href="https://github.com/dns-stats/visualizer" class="bare">https://github.com/dns-stats/visualizer</a>.</p>
+</div>
+<div class="paragraph">
+<p>Visualizer uses Git submodules to include code from three other
+repositories. These repositories are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 10. Visualizer sub-modules</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><a href="https://github.com/weaveworks/grafanalib">Grafanalib</a></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Grafana dashboards are designed interactively and saved as JSON files.
+  Grafanalib allows JSON to be produced using Python scripts. Common items
+  across dashboards can be generated in shared code, and the source Pythion
+  scripts versioned and managed.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><a href="https://github.com/Sinodun/grafana-plotly-panel">Grafana Plotly plugin</a></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>A modified version of the standard Grafana Plotly plugin, this Grafana
+ plugin adds Plotly bar charts to the available plots and enables different
+ plot traces to be built from query data.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><a href="https://github.com/Sinodun/clickhouse-driver">Python ClickHouse client</a></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>A modified version of the Python ClickHouse driver, changed to be pure Python
+ for ease of distribution.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After cloning the repository, you need to check out the submodules:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ git clone https://github.com/dns-stats/visualizer.git
+$ git submodule update --init</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_organisation">7.1.3. Organisation</h4>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 11. Repository sub-directories</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>bin</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Queue processing scripts and the <code>dsv</code> command, plus soft links for the full name
+  for each command. For example, <code>dsv-status</code> is linked to <code>dsv</code>, which in turn
+  determins the command to run by inspecting the name used to run it.</p>
+</div>
+<div class="paragraph">
+<p>Commands may be run directly from the source tree by running them from <code>bin</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>debian</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="https://wiki.debian.org/HowToPackageForDebian">Debian packaging directory</a>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>doc</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Documentation. All documentation source is in AsciiDoctor <code>.adoc</code> files.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>etc</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Sample configuration files.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>grafana</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Source and build tools for all Grafana dashboards.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>sql</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>DDL files for PostgreSQL and ClickHouse.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>src</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Python source for all Visualizer commands.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>tests</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Tests for Visualizer commands.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>tools</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Third-party tools used in Visualizer.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_building">7.1.4. Building</h4>
+<div class="paragraph">
+<p>Building Visualizer requires <a href="https://www.gnu.org/software/make/">GNU Make</a>.
+On Bionic, this is the standard <code>make</code>. On other systems it may be installed as <code>gmake</code>.</p>
+</div>
+<div class="paragraph">
+<p>The following make targets are available:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 12. Make targets</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>all</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Build all manual pages (man page and HTML output), and other documentation (HTML output),
+  and all Grafana dashboard JSON files. This is the default target.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>doc</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Build all manual pages (man page and HTML output), and other documentation (HTML output).</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>pdf</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Build all manual pages and other documentation (PDF output).</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>json</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Buidl all Grafana dashboard JSON files.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>deb</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Build man pages (man page output), other documentation (HTML output) and all Grafana
+  dashboard JSON files. Run all tests, and if they pass build Debian install packages.
+  The package version and reported system version in dashboards is taken from
+  <code>debian/changelog</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>test</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Run tests.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>pylint</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Run <a href="https://www.pylint.org/">PyLint</a> over the code for Visualizer commands.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>clean</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Delete all build products.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>distclean</code></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Remove all build products and all dependency files.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_adding_new_aggregations">7.2. Adding new aggregations</h3>
+<div class="paragraph">
+<p>All aggregation for aggregated tables in Visualizer is done by ClickHouse when fresh
+data is inserted into the raw query/response table.</p>
+</div>
+<div class="paragraph">
+<p>The essential mechanism to creating a a materialized view onto the raw data table
+selecting data from the raw table to an aggregating table.
+The individual rows are aggregated together by the table storage engine. Typically
+this is either a
+<a href="https://clickhouse.tech/docs/en/engines/table-engines/mergetree-family/summingmergetree/">SummingMergeTree</a>
+or an
+<a href="https://clickhouse.tech/docs/en/engines/table-engines/mergetree-family/aggregatingmergetree/">AggregatingMergeTree</a>.
+For details of both these, consult the linked ClickHouse documentation.
+When the data is selected for aggregation, the timestamp (<code>DateTime</code> field) is
+set to the start of the relevant aggregation period. When the table observes
+multiple records sharing the same timestamp, it aggregates them.</p>
+</div>
+<div class="sect3">
+<h4 id="_creating_a_new_aggregated_table">7.2.1. Creating a new aggregated table</h4>
+<div class="paragraph">
+<p>It is recommended to create an aggregated table by first creating a table for the
+aggregation. For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE dsv_five_minute.QtypeQueryNameLengthShard
+(
+    Date Date,
+    DateTime DateTime,
+    NodeID UInt16,
+    QueryNameLength UInt16,
+    QueryType UInt16,
+    Count UInt32
+)
+ENGINE = SummingMergeTree()
+PARTITION BY toYearWeek(Date)
+ORDER BY (Date, DateTime, NodeID, QueryNameLength, QueryType);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After that, create a materialized view, selecting records from the raw query/response
+table for the aggregation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE MATERIALIZED VIEW dsv_five_minute.QtypeQueryNameLengthShardMV
+TO dsv_five_minute.QtypeQueryNameLengthShard
+AS SELECT
+    Date,
+    toStartOfFiveMinute(DateTime) AS DateTime,
+    NodeID,
+    toUInt16(length(QueryName)) AS QueryNameLength,
+    QueryType,
+    CAST(1 AS UInt32) AS Count
+FROM dsv.QueryResponseShard
+WHERE QueryResponseHasQuery;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It is possible in ClickHouse to create a single materialized view which contains its own
+backing table. However, if you later need to change or adjust the selection criteria on
+the view, it&#8217;s difficult to do without dropping the entire backing table and losing all
+collected data. Separating the backing table and the view definitions avoids this.</p>
+</div>
+<div class="paragraph">
+<p>You&#8217;ll also need a cluster-wide <code>Distributed</code> table for querying the aggregation across
+the whole cluster:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE dsv_five_minute.QtypeQueryNameLength
+(
+    Date Date,
+    DateTime DateTime,
+    NodeID UInt16,
+    QueryNameLength UInt16,
+    QueryType UInt16,
+    Count UInt32
+)
+ENGINE = Distributed(dsv, dsv_five_minute, QtypeQueryNameLengthShard);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can consult the source for the existing aggregations in <code>sql/clickhouse/dll/0011.sql</code>
+for examples.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_raw_data_tables">7.2.2. Raw data tables</h4>
+<div class="sect4">
+<h5 id="_raw_queryresponse_data">7.2.2.1. Raw query/response data</h5>
+<div class="paragraph">
+<p>The core source of query/response data entering Visualizer&#8217;s ClickHouse tables
+is the raw query/response table. This is the table into which the TSV files produced
+by converting C-DNS files on the datastore are inserted.</p>
+</div>
+<div class="paragraph">
+<p>The raw table is in the <code>dsv</code> database and is called <code>QueryResponse</code>.
+It has the following schema:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE dsv.QueryResponse
+(
+    Date Date,
+    DateTime DateTime,
+    NanoSecondsSinceEpoch UInt64,
+    NodeID UInt16,
+    ClientAddress FixedString(16),
+    ClientPort UInt16,
+    ClientHoplimit UInt8,
+    ClientGeoLocation UInt32,
+    ClientASN UInt32,
+    ServerAddress FixedString(16),
+    ServerPort UInt16,
+    TransportTCP UInt8,
+    TransportIPv6 UInt8,
+    QueryResponseHasQuery UInt8,
+    QueryResponseHasResponse UInt8,
+    QueryResponseQueryHasQuestion UInt8,
+    QueryResponseQueryHasOpt UInt8,
+    QueryResponseResponseHasQuestion UInt8,
+    QueryResponseResponseHasOpt UInt8,
+    QueryLength UInt16,
+    ResponseLength UInt16,
+    ID UInt16,
+    QueryOpcode UInt8,
+    QueryCheckingDisabled UInt8,
+    QueryAuthenticatedData UInt8,
+    QueryZ UInt8,
+    QueryRecursionAvailable UInt8,
+    QueryRecursionDesired UInt8,
+    QueryTruncated UInt8,
+    QueryAuthoritativeAnswer UInt8,
+    QueryDO UInt8,
+    QueryRcode UInt16,
+    QueryClass UInt16,
+    QueryType UInt16,
+    QueryName String,
+    QueryQDCount UInt16,
+    QueryANCount UInt16,
+    QueryARCount UInt16,
+    QueryNSCount UInt16,
+    QueryEDNSVersion UInt8,
+    QueryEDNSUDPMessageSize UInt16,
+    ResponseDelayNanoSeconds Int64,
+    ResponseCheckingDisabled UInt8,
+    ResponseAuthenticatedData UInt8,
+    ResponseZ UInt8,
+    ResponseRecursionAvailable UInt8,
+    ResponseRecursionDesired UInt8,
+    ResponseTruncated UInt8,
+    ResponseAuthoritativeAnswer UInt8,
+    ResponseRcode UInt16,
+    ResponseQDCount UInt16,
+    ResponseANCount UInt16,
+    ResponseARCount UInt16,
+    ResponseNSCount UInt16
+)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that ClickHouse does not have a Boolean data type. Many of the above fields
+of type <code>UInt8</code> are flags with values 0 or 1.</p>
+</div>
+<div class="paragraph">
+<p>Addresses are IPv6 addresses. IPv4 addresses are expressed as IPv4-mapped IPv6
+addresses, e.g. <code>::ffff:192.0.2.128</code>.</p>
+</div>
+<div class="paragraph">
+<p>ClickHouse data types cannot by default be NULL. Making a column able
+to contain a value or NULL imposes a storage and performance overhead, and
+so this schema does not do that. This does mean that quantities will have a default
+value (0 for numeric values, empty string for string) if that quantity is not present.
+For example, <code>QueryEDNSVersion</code> will be 0 if a query does not contain an OPT,
+or even a query. To determine if an EDNS Version was present, it is necessary
+to check <code>QueryResponseQueryHasOpt</code> as well.</p>
+</div>
+<div class="paragraph">
+<p>Visualizer includes sub-second timing information in its raw data, but at present
+Grafana does not cope with time intervals below a second, so no use is made
+ of the <code>NanoSecondsSinceEpoch</code> field.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_packet_count_data">7.2.2.2. Packet count data</h5>
+<div class="paragraph">
+<p>As well as raw query/response data, C-DNS files may also contain statistics
+reporting on the number of packets received over the period of the file.
+If present, this data is adding during import to a raw table in database
+<code>dsv</code> called <code>PacketCounts</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE dsv.PacketCounts
+(
+    Date Date,
+    DateTime DateTime,
+    NodeID UInt16,
+    Duration UInt32 DEFAULT 300,
+    RawPackets UInt64,
+    MalformedPackets UInt64,
+    NonDNSPackets UInt64
+)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Duration gives the time period covered by the file in question in seconds.</p>
+</div>
+<div class="paragraph">
+<p>The raw packet count is the total number of packets (note, packets, not complete
+DNS messages) received.
+Malformed packets are packets that cannot be decoded into a valid IP or DNS
+packet.
+NonDNSPackets are packets that are valid IP or DNS packets, but not of
+interest at capture - for example, arriving on the interface at ports other than those
+being monitored, not recognised as IPv4 or IPv6 packets, or an unrecognised
+type.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_adding_new_dashboards">7.3. Adding new dashboards</h3>
+<div class="paragraph">
+<p>This section aspires to be a brief introduction to how to create new Grafana
+Visualizer displays. It is not a full introduction to Grafana;
+instead it is hoped to just give a brief outline
+of what Visualizer-specific things you&#8217;ll need to know.</p>
+</div>
+<div class="sect3">
+<h4 id="_basic_information">7.3.1. Basic information</h4>
+<div class="paragraph">
+<p>A Grafana screen is a <strong>Dashboard</strong>. Each (useful) Dashboard contains one or
+more <strong>Panels</strong> . Each Panel is a plot (a graph). If this information is new to you, it is
+recommended that you head to <a href="http://docs.grafana.org/guides/getting_started/" class="bare">http://docs.grafana.org/guides/getting_started/</a> and
+read the official Grafana Getting Started guide.</p>
+</div>
+<div class="paragraph">
+<p>Grafana has several different plot types available, but as a generalisation things are
+more difficult if you try to plot non time series data.
+For non time series bar charts, Visualizer uses a
+<a href="https://github.com/Sinodun/grafana-plotly-panel">modified version</a>
+of the Grafana Plotly plugin. The modified version adds bar charts to the
+list of Plotly plot types available through the plugin, and also adds
+an <em>auto-trace</em> mode. Normally with this plugin, each trace (bar in the
+case of bar charts) must be specifed as part of the plot configuration.
+<em>Auto-trace</em> allows traces to be built from the query data.</p>
+</div>
+<div class="paragraph">
+<p>The conventional process for building a set of Grafana dashboards is
+to construct the dashboards manually using the Grafana GUI.
+The configuration of the displays may then be downloaded as JSON files for
+archive.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_the_clickhouse_plugin">7.3.2. The ClickHouse plugin</h4>
+<div class="paragraph">
+<p>ClickHouse is not one of the data sources Grafana supports out of the box.
+Visualizer uses ClickHouse as a Grafana data source through the
+<a href="https://grafana.com/plugins/vertamedia-clickhouse-datasource">ClickHouse
+Grafana plugin</a>. The overview information for the plugin is a valuable
+source of background and hints. Note especially the Query Builder and
+associated macros.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+One troublesome aspect of the ClickHouse plugin is the raw SQL
+editor. While potentially useful, the raw SQL is saved as part of the Dashboard,
+and this nullifies the attempts Grafana makes to not pester you to save the
+Dashboard when all that has changed is the time range. So beware - you might find
+that you are reqularly prompted to save the Dashboard, and you may not remember
+whether you have actually made any changes or just changed the time range!
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Because of this, it is highly recommended  that users viewing data are given only
+Viewer privileges, and will not be guided into repeatedly saving the Dashboards.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_grafanalib">7.3.3. Grafanalib</h4>
+<div class="paragraph">
+<p>For systems, like Visualizer, that feature more than a few dashboards, and where
+those dashboards have features in common (for example, in the case of Visualizer,
+drop-downs allowing the user to restrict data being plotted on the dashboard to
+a subset of the available servers/regions/countries etc.), manual construction
+involves a lot of repetitive work, with the consequent danger of introducing bugs
+and inconsistencies between dashboards.</p>
+</div>
+<div class="paragraph">
+<p>In an effort to simplify dashboard generation and ensure consistency, the Visualizer
+Grafana displays herein are generated programmatically using a Python library,
+<a href="https://github.com/weaveworks/grafanalib">Grafanalib</a>.
+Dashboards are described by Python scripts name.dashboard.py and built
+into name.dashboard.json JSON dashboard files for deployment by running</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ make json</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>from the project root directory. A copy of Grafanalib is included as submodule
+in the Visualizer source tree.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_visualizer_components">7.3.4. Visualizer components</h4>
+<div class="paragraph">
+<p>There is a Python module in common/grafanacommon.py that contains components specific
+to Visualizer displays. The following tables lists some commonly used items:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 13. Visualizer Grafana components</caption>
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NodeTemplateDashboard</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A dashboard with node selection dropdowns and a default 24 hour display window.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NODE_SELECT_SQL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQL fragment selecting node IDs specified in the node selection
+  dropdowns. Use in a <code>NodeID IN &#8230;&#8203;</code> clause.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClickHouseTarget</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A datasource target that uses the <code>dsv</code> database and sets other
+  appropriate defaults for the Visualizer ClickHouse database.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QPSGraph</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A time-series graph using the Visualizer datasource and a single y axis
+  labelled <em>Queries per second</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RPSGraph</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A time-series graph using the Visualizer datasource and a single y axis
+  labelled <em>Responses per second</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GraphThreshold</code>, <code>GraphWithThreshold</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add thresholds to the standard Grafana <code>Graph</code> component.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BarChartLegend</code>, <code>BarChart</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A custom graph component for  drawing multi-value and stacked bar charts
+  from non-time-series data.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dashlist</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate a Grafana <code>Dashlist</code> panel. <code>Dashlist</code> panels display lists of
+dashboard generated by searching directories or tags. In practice, it is
+found that it&#8217;s not possible to search by directories, as these have to be specified
+with a numeric ID that&#8217;s specific to a particular Grafana installation. Instead,
+specify tags for each dashboard are used which can be searched for.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_other_useful_tables">7.3.5. Other useful tables</h4>
+<div class="paragraph">
+<p>Apart from aggregated data tables and the raw query/response table,
+there are also useful tables of supplementary data. These are ClickHouse
+dictionaries periodically populated from originals in PostgreSQL; in some
+circumstances it may be easier to use them as dictionaries, in others it&#8217;s more
+convenient to use them as tables in the query.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>dsv.iana_text</code>. IANA text and values.</p>
+</li>
+<li>
+<p><code>dsv.tld_text</code>. TLDs and their classification.</p>
+</li>
+<li>
+<p><code>dsv.node_text</code>. Node IDs, names and other information.</p>
+</li>
+<li>
+<p><code>dsv.geolocation</code>. Location IDs with containing country ID (if relevant), plus a name
+for the location and latitude/longitude in decimal.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_developing_new_plots">7.3.6. Developing new plots</h4>
+<div class="paragraph">
+<p>The crucial step in developing plots is formulating the correct ClickHouse SQL
+query and marrying presentation of its results with the Grafana component
+that draws the plot.</p>
+</div>
+<div class="paragraph">
+<p>It is suggested to first work on the required query. If possible, find an existing
+plot that is close to the desired new plot, and modify its query to produce
+the required results. Test the query manually using <code>clickhouse-client</code>.</p>
+</div>
+<div class="paragraph">
+<p>The next step is to generate the new or revised dashboard using Grafanalib.
+You can then upload the generated JSON to a test Grafana via the
+<em>Import</em> button on the Grafana Dashboard Manage screen.
+Working within Grafana, modify the dashboard definition until the plot
+is as required (you may need to use the dashboard settings and mark
+the dashboard editable to be able to do this).</p>
+</div>
+<div class="paragraph">
+<p>Finally, go back to the Grafanalib definition and modify it to match the changes
+made in Grafana.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_appendices">8. Appendices</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_appendix_a_importing_archived_data">8.1. Appendix A: Importing archived data</h3>
+<div class="paragraph">
+<p>In the event of a loss of data from the Visualizer database, data from the <code>cbor</code>
+directory can be imported to rebuild the database.</p>
+</div>
+<div class="sect3">
+<h4 id="_priorities">8.1.1. Priorities</h4>
+<div class="paragraph">
+<p>GearMan jobs have an associated priority. All jobs processing incoming C-DNS
+are queued at normal priority. Jobs processing files from the <code>cbor</code> directory
+(i.e. archived data imports) are queued at low priority, to ensure that keeping
+up with incoming flows is prioritised, and importing old data takes what
+resources are left.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_processing">8.1.2. Processing</h4>
+<div class="paragraph">
+<p>Use the command</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-import -s cbor</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>and optionally provide start and end dates or date-times to select the files to be
+processed. This will cause Visualizer to create a <code>pending</code> directory under the
+<code>cbor</code> directory that is then processed in a similar and parallel way
+to the processing of files under <code>incoming</code>, though PCAP files are not generated.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Entries in filter files relating to import (including or excluding nodes or servers)
+will be observed. See the manual page for <code>dsv-import</code> for details.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Specifically, this causes the following to be done for all applicable files in <code>*/cbor</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Hard link file to <code>cbor/pending</code> and submit job to convert the file
+in <code>cbor/pending</code> to TSV at low priority.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_appendix_b_generating_pcap_files">8.2. Appendix B: Generating PCAP files</h3>
+<div class="sect3">
+<h4 id="_during_import">8.2.1. During import</h4>
+<div class="paragraph">
+<p>PCAP files can be generated automatically when importing files from <code>incoming</code> directories. PCAP files are placed in the <code>pcap</code> directory for the node in question.</p>
+</div>
+<div class="paragraph">
+<p>PCAP generation is configured with the server filter file.
+See the manual page for <code>dsv-import</code> for details.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_after_import">8.2.2. After import</h4>
+<div class="paragraph">
+<p>PCAP files can be generated manually from already imported C-DNS files in node <code>cbor</code> directories.</p>
+</div>
+<div class="paragraph">
+<p>Use the command</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell-session hljs" data-lang="shell-session">$ dsv-import -s pcap</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>and optionally provide start and end dates or date-times to select the files to be processed.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Entries in filter files relating to PCAP generation (including or excluding
+nodes or servers) will be observed. See the manual page for <code>dsv-import</code> for
+details.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Specifically, this causes the following to be done for all applicable files in <code>*/cbor</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Hard link file to <code>pcap/pending</code> and submit job to convert the file
+in <code>pcap/pending</code> to PCAP at low priority.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_priorities_2">8.2.3. Priorities</h4>
+<div class="paragraph">
+<p>GearMan jobs have an associated priority. All jobs processing incoming C-DNS
+are queued at normal priority. Jobs generating PCAP are queued at low priority,
+to ensure that keeping up with incoming flows is prioritised.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_pseudo_anonymisation">8.2.4. Pseudo-anonymisation</h4>
+<div class="paragraph">
+<p>All generated PCAP files can be pseudo-anonymised at the time of generation.</p>
+</div>
+<div class="paragraph">
+<p>To configure this, pseudo-anonymisation must be specified and there must be a pseudo-anonymisation key or passphrase specified in <code>/etc/dns-stats-visualizer/dsv.cfg</code>.
+If both a key and a passphrase are configured, the key is used.
+See the manual page for <code>dsv.cfg</code> for details on the configuration settings.
+See the user guide for <code>compactor</code> and <code>inspector</code> for more details on pseudo-anonymisation.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[pcap]
+pseudo-anonymise=Y
+pseudo-anonymisation-passphrase=My Clever PassPhrase</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_appendix_c_automated_monitoring_recipes">8.3. Appendix C: Automated monitoring recipes</h3>
+<div class="sect3">
+<h4 id="_number_of_dsv_worker_processing_jobs">8.3.1. Number of <code>dsv-worker</code> processing jobs</h4>
+<div class="paragraph">
+<p>All <code>dsv-worker</code> processes can potentially process any of the Visualizer queues.
+To find the number of workers available for queue processing, query the number of workers for one of the queues:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-status -q cdns-to-tsv workers
+25</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_length_of_a_visualizer_import_queue">8.3.2. Length of a Visualizer import queue</h4>
+<div class="paragraph">
+<p><code>dsv-status</code> can produce individual numbers for any of the reported quantities.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-status -q &lt;queue&gt; &lt;item&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>queue</code> is one of <code>cdns-to-tsv</code>, <code>import-tsv</code> and <code>cdns-to-pcap</code> and <code>item</code> is one of <code>len</code>, <code>running</code> and <code>workers</code>.</p>
+</div>
+<div class="paragraph">
+<p>So, for example, to report the number of items in the TSV import queue:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ dsv-status -q import-tsv len
+2</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_data_import_levels_total_qs">8.3.3. Data import levels (total q/s)</h4>
+<div class="paragraph">
+<p>The following command runs a ClickHouse query that reports the number of queries per second averaged over a minute one hour previously to current time:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ clickhouse-client -d dsv -q "SELECT sum(QueryCount)/60 FROM QueriesPerSecond WHERE DateTime BETWEEN now() - 3660 AND now() - 3600"
+128295.5</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_data_conversion_errors">8.3.4. Data conversion errors</h4>
+<div class="paragraph">
+<p>A conversion error results in a new entry in a node <code>error</code> directory.
+The command <code>dsv-queue-details</code> reports on the number of entries in
+<code>incoming</code>, <code>pending</code> and <code>error</code> directories.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_appendix_d_queue_processing_jobs">8.4. Appendix D : Queue processing jobs</h3>
+<div class="paragraph">
+<p>This section briefly describes the detailed actions performed by the Visualizer
+queue specific processes. Each job has a single argument, the path of file to
+be processed.</p>
+</div>
+<div class="sect3">
+<h4 id="_dsv_cdns_to_tsv">8.4.1. <code>dsv-cdns-to-tsv</code></h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>From the file path, extract the file node and server names. The node name is assumed
+to be the directory <strong>above</strong> the file directory, unless the file directory name is
+<code>pending</code>, in which case it&#8217;s the directory two levels above the file directory.
+The server name is the  name of the directory above the node directory.</p>
+</li>
+<li>
+<p>Call <code>dsv-find-node-id</code> to get the Visualizer node ID.</p>
+</li>
+<li>
+<p>Check the file still exists. If it does not, it&#8217;s possible the file got inadvertently added
+to the queue more than once, so exit with a success code.</p>
+</li>
+<li>
+<p>Run the file through the pipe <code>cat file | cdnsdumper | split</code> to generate one
+or more TSV files. If the filename ends <code>.xz</code>, replace <code>cat</code> with decompression
+to standard out. The TSV output is split to ensure that imports stay within the
+recommended ClickHouse limits.</p>
+</li>
+<li>
+<p>Add each TSV output file to the queue <code>import-tsv</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_dsv_import_tsv">8.4.2. <code>dsv-import-tsv</code></h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Check the file still exists. If it does not, it&#8217;s possible the file got inadvertently added
+to the queue more than once, so exit with a success code.</p>
+</li>
+<li>
+<p>Read the first record of the TSV and extract <code>Date</code>, <code>DateTime</code>, <code>Nanoseconds</code>
+<code>Node ID</code> and <code>Query ID</code>. See if the database already contains a record with
+those values. If it does, the TSV must have been imported already, so exit with
+a success code.</p>
+</li>
+<li>
+<p>Import the TSV data into the raw table.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_dsv_cdns_to_pcap">8.4.3. <code>dsv-cdns-to-pcap</code></h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>From the file path, extract the file node and server names. The node name is assumed
+to be the directory <strong>above</strong> the file directory, unless the file directory name is
+<code>pending</code>, in which case it&#8217;s the directory two levels above the file directory.
+The server name is the name of the directory above the node directory.</p>
+</li>
+<li>
+<p>Check the file still exists. If it does not, it&#8217;s possible the file got inadvertently added
+to the queue more than once, so exit with a success code.</p>
+</li>
+<li>
+<p>Run the file through the pipe <code>cat file | inspector</code> to generate a PCAP file.
+If the filename ends <code>.xz</code>, replace <code>cat</code> with decompression to standard out.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2021-03-03 10:18:51 UTC
+</div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/highlight.min.js"></script>
+<script>hljs.initHighlighting()</script>
+</body>
+</html>
