@@ -29,10 +29,10 @@ See [[About]] for more details.
 
 ### Documentation and Installation
 
-See the PDF [Overview and Basic Install Guide](https://github.com/dns-stats/compactor/wiki/Overview_and_Basic_Install.pdf) for an introduction to the system architecture and instructions on how to do a basic, default install. The [Advanced User Guide](https://github.com/dns-stats/compactor/wiki/Advanced_User_Guide.pdf) provides more details on day to day operation of the system and
+See the PDF [Overview and Basic Install Guide](https://github.com/dns-stats/visualizer/wiki/Overview_and_Basic_Install.pdf) for an introduction to the system architecture and instructions on how to do a basic, default install. The [Advanced User Guide](https://github.com/dns-stats/visualizer/wiki/Advanced_User_Guide.pdf) provides more details on day to day operation of the system and
 customisation of the installation. 
 
-Or download these nicer HTML guides: [Overview and Basic Install Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) and [Advanced User Guide](https://github.com/dns-stats/compactor/wiki/Advanced_User_Guide.html) to view offline (since the GitHub wiki will only show this as raw HTML).
+Or download these nicer HTML guides: [Overview and Basic Install Guide](https://github.com/dns-stats/visualizer/wiki/Overview_and_Basic_Install.html) and [Advanced User Guide](https://github.com/dns-stats/visualizer/wiki/Advanced_User_Guide.html) to view offline (since the GitHub wiki will only show this as raw HTML).
 
 ### Distribution Packages
 
