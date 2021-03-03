@@ -1,4 +1,15 @@
-## DNS-STATS Visualizer project homepage
+## About DNS-STATS Visualizer
+
+### Background
+
+The project was initially developed for [ICANN](https://www.dns.icann.org/imrs/)
+by [Sinodun IT](http://sinodun.com/).
+
+DNS-STATS Compactor uses [Semantic](http://semver.org/) versioning for releases.
+
+[How to contribute to DNS STATS](https://github.com/dns-stats/compactor/wiki/How-to-contribute-to-DNS-STATS).
+
+### DNS-STATS Visualizer framework
 
 The *DNS-STATS Visualizer* is a framework for a system which can:
 
@@ -12,9 +23,16 @@ The *DNS-STATS Visualizer* is a framework for a system which can:
 * Produce [DSC](https://www.dns-oarc.net/tools/dsc)-like statistics graphs
   of the recorded traffic in Grafana (see [[Screenshots]]).
 
-DNS-STATS Compactor uses [Semantic](http://semver.org/) versioning for releases.
+As a result, users can either perform ad-hoc queries directly against the ClickHouse database or customize Grafana to create graphs specific to their needs.
 
-The project was initially developed for [ICANN](https://www.dns.icann.org/imrs/)
-by [Sinodun IT](http://sinodun.com/).
+Visualizer is designed as a multi-host system. Hosts in a Visualizer system fill one of the following basic roles:
 
-[How to contribute to DNS STATS](https://github.com/dns-stats/compactor/wiki/How-to-contribute-to-DNS-STATS).
+* Datastore server. The hosts to which nameservers send their C-DNS files are known as datastores. They are responsible for importing the C-DNS data into the main ClickHouse table (via an intermediate tab-separated values (TSV) file). C-DNS files are archived after import.
+  * C-DNS can also, optionally, be converted to PCAP files.
+
+* ClickHouse server. A host or a cluster of hosts running a ClickHouse server.
+
+* Grafana server. A host running a Grafana instance providing Visualizer displays (dashboards).
+
+Depending on the volume of traffic received, processing can also be split between multiple datastores and across a ClickHouse cluster. Our example install is for 3 separate hosts, with pointers to additional configuration options, see [Documentation and Installation](https://github.com/dns-stats/compactor/wiki#documentation-and-installation).
+
